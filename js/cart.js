@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="cart-drawer__body" data-cart-body></div>
           <div class="cart-drawer__footer">
             <div class="cart-drawer__summary">
-              <span>Subtotal</span>
+              <span>Total</span>
               <strong data-cart-subtotal>$0</strong>
             </div>
             <button type="button" class="cart-drawer__checkout" data-cart-checkout disabled>Pagar</button>
@@ -127,6 +127,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   ensureCartPromo();
 
+  const ensureCartRecommendations = () => {
+    const drawer = document.querySelector('[data-cart-drawer]');
+    const body = drawer?.querySelector('[data-cart-body], .cart-drawer__body');
+    if (!drawer || !body || drawer.querySelector('[data-cart-recommendations]')) return;
+    body.insertAdjacentHTML('afterend', '<section class="cart-drawer__recommendations" data-cart-recommendations aria-label="Completa el look"></section>');
+  };
+
+  ensureCartRecommendations();
+
   const cartToggle = document.querySelector('[data-cart-toggle]');
   const cartDrawer = document.querySelector('[data-cart-drawer]');
   const cartBackdrop = document.querySelector('[data-cart-backdrop]');
@@ -134,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cartSubtotal = cartDrawer?.querySelector('[data-cart-subtotal]') || cartDrawer?.querySelector('.cart-drawer__summary strong');
   const cartCheckout = cartDrawer?.querySelector('[data-cart-checkout]') || cartDrawer?.querySelector('.cart-drawer__checkout');
   const cartHint = cartDrawer?.querySelector('[data-cart-hint]') || cartDrawer?.querySelector('.cart-drawer__hint');
+  const cartRecommendations = cartDrawer?.querySelector('[data-cart-recommendations]');
   const cartShipping = cartDrawer?.querySelector('.cart-drawer__shipping');
   const cartShippingTitle = cartDrawer?.querySelector('[data-cart-shipping-title]') || cartDrawer?.querySelector('.cart-drawer__shipping-title');
   const cartShippingProgress = cartDrawer?.querySelector('[data-cart-shipping-progress]') || cartDrawer?.querySelector('.cart-drawer__shipping-track span');
@@ -245,6 +255,49 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCart();
   };
 
+  const getCartRecommendations = (cart) => {
+    const cartUrls = new Set(cart.map((item) => {
+      try { return new URL(item.url || '', window.location.href).pathname; } catch { return ''; }
+    }));
+    const fromPage = Array.from(document.querySelectorAll('.catalog-card')).map((card) => {
+      const image = card.querySelector('[data-product-main]');
+      const title = card.querySelector('h3')?.textContent?.trim();
+      const priceText = card.querySelector('.catalog-card__body p')?.textContent?.trim();
+      const url = card.getAttribute('href') || '';
+      const photo = Array.from(card.querySelectorAll('img')).find((img) => isPhotoOne(img.getAttribute('src')));
+      return { title, priceText, url, image: normalizeCartImage(photo?.getAttribute('src') || image?.dataset.imgLifestyle || image?.dataset.imgProduct || image?.getAttribute('src') || '') };
+    }).filter((item) => item.title && item.priceText && item.image && !cartUrls.has(new URL(item.url, window.location.href).pathname));
+
+    const fallback = [
+      { title: 'REMERA YOUR FEEL', priceText: '$28.000', url: 'remera-your-fn-beige.html', image: 'imgremeras/beige-1.png' },
+      { title: 'PANT AZUL', priceText: '$48.000', url: 'pantalon-baggy-azul.html', image: 'imgpantalones/jean azul 1.png' },
+      { title: 'BUZO UNRULY SCENE', priceText: '$48.500', url: 'buzo-unruly-scene.html', image: 'imgbuzos/buzo negro 1.png' },
+      { title: 'POLO VERDE', priceText: '$46.000', url: 'polo-verde.html', image: 'imgbuzos/polo verde 1.png' }
+    ].filter((item) => !cartUrls.has(new URL(item.url, window.location.href).pathname));
+
+    return [...fromPage, ...fallback].filter((item, index, all) => all.findIndex((candidate) => candidate.url === item.url) === index).slice(0, 4);
+  };
+
+  const renderCartRecommendations = (cart) => {
+    if (!cartRecommendations || cart.length === 0) {
+      if (cartRecommendations) cartRecommendations.innerHTML = '';
+      return;
+    }
+    const items = getCartRecommendations(cart);
+    cartRecommendations.innerHTML = items.length ? `
+      <h3 class="cart-drawer__recommendations-title">COMPLETA EL LOOK</h3>
+      <div class="cart-drawer__recommendations-track">
+        ${items.map((item) => `
+          <a class="cart-suggest-card catalog-card" href="${escapeHtml(item.url)}">
+            <div class="cart-suggest-card__media">
+              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" data-product-main data-img-product="${escapeHtml(item.image)}" loading="lazy">
+              <button type="button" class="quick-add-btn cart-suggest-card__add" data-product-title="${escapeHtml(item.title)}" data-product-price="${escapeHtml(item.priceText)}" data-product-image="${escapeHtml(item.image)}" data-product-url="${escapeHtml(item.url)}" aria-label="Elegir talle de ${escapeHtml(item.title)}">+</button>
+            </div>
+            <div class="cart-suggest-card__info"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.priceText)}</p></div>
+          </a>`).join('')}
+      </div>` : '';
+  };
+
   const renderCart = () => {
     const cart = readCart();
     const itemCount = getCartCount(cart);
@@ -263,6 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cartDrawer?.classList.remove('cart-drawer--checkout');
     cartShipping?.classList.remove('is-hidden');
     updateShippingProgress(subtotal);
+    renderCartRecommendations(cart);
 
     if (cart.length === 0) {
       cartBody.innerHTML = `
@@ -317,7 +371,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
 
-    cartHint.textContent = 'Cuando quieras cerrar la compra, continua al checkout.';
+    cartHint.textContent = 'Envío calculado al finalizar la compra.';
 
     cartBody.querySelectorAll('[data-cart-remove]').forEach((button) => {
       button.addEventListener('click', () => updateQuantity(button.dataset.cartRemove, 0));

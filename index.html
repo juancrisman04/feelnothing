@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Feelnothing</title>
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/header-hero.css">
+  <link rel="stylesheet" href="css/reviews-chat.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -116,8 +118,6 @@
         src="img/foto hero.png" 
         alt="Feel Nothing hero"
         class="w-full h-full object-cover" fetchpriority="high" decoding="async">
-      <!-- Grain texture overlay -->
-      <div class="grain-overlay absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none"></div>
     </div>
   </section>
 
@@ -318,8 +318,8 @@
 
         <a href="pantalones.html" class="group products-showcase-card">
           <div class="products-showcase-card__media relative overflow-hidden">
-            <img 
-              src="img/catalogo pantalones.png" 
+            <img
+              src="img/catalogo pantalones.png"
               alt="Pantalones"
               class="w-full h-full object-cover" loading="lazy" decoding="async">
           </div>
@@ -330,13 +330,37 @@
 
         <a href="buzos.html" class="group products-showcase-card">
           <div class="products-showcase-card__media relative overflow-hidden">
-            <img 
-              src="img/catalogo buzos.png" 
+            <img
+              src="img/catalogo buzos.png"
               alt="Buzos"
               class="w-full h-full object-cover" loading="lazy" decoding="async">
           </div>
           <div class="products-showcase-card__overlay">
             <h3 class="products-showcase-card__title">Buzos</h3>
+          </div>
+        </a>
+
+        <a href="polo-verde.html" class="group products-showcase-card">
+          <div class="products-showcase-card__media relative overflow-hidden">
+            <img
+              src="imgbuzos/polo verde 3.png"
+              alt="Polos Feel Nothing"
+              class="w-full h-full object-cover" loading="lazy" decoding="async">
+          </div>
+          <div class="products-showcase-card__overlay">
+            <h3 class="products-showcase-card__title">Polos</h3>
+          </div>
+        </a>
+
+        <a href="polo-bordo.html" class="group products-showcase-card">
+          <div class="products-showcase-card__media relative overflow-hidden">
+            <img
+              src="imgbuzos/polo rojo 1.png"
+              alt="Camisas Feel Nothing"
+              class="w-full h-full object-cover" loading="lazy" decoding="async">
+          </div>
+          <div class="products-showcase-card__overlay">
+            <h3 class="products-showcase-card__title">Camisas</h3>
           </div>
         </a>
     </div>
@@ -503,7 +527,7 @@
 
     <div class="cart-drawer__footer">
       <div class="cart-drawer__summary">
-        <span>Subtotal</span>
+        <span>Total</span>
         <strong>$0</strong>
       </div>
       <button type="button" class="cart-drawer__checkout" disabled>Finalizar compra</button>
@@ -560,57 +584,16 @@
         });
       });
 
-      // Mobile menu toggle
-      const nav = document.querySelector('nav');
-      const toggle = nav?.querySelector('[data-mobile-toggle]');
-      const menu = nav?.querySelector('[data-mobile-menu]');
-      const backdrop = nav?.querySelector('[data-mobile-backdrop]');
-
-      if (toggle && menu && backdrop) {
-        const openMenu = () => {
-          menu.classList.add('is-open');
-          backdrop.classList.add('is-open');
-          toggle.classList.add('is-open');
-          document.body.classList.add('menu-open');
-          toggle.setAttribute('aria-expanded', 'true');
-          menu.setAttribute('aria-hidden', 'false');
-        };
-
-        const closeMenu = () => {
-          menu.classList.remove('is-open');
-          backdrop.classList.remove('is-open');
-          toggle.classList.remove('is-open');
-          document.body.classList.remove('menu-open');
-          toggle.setAttribute('aria-expanded', 'false');
-          menu.setAttribute('aria-hidden', 'true');
-        };
-
-        toggle.addEventListener('click', () => {
-          const isOpen = menu.classList.contains('is-open');
-          if (isOpen) {
-            closeMenu();
-          } else {
-            openMenu();
-          }
-        });
-
-        backdrop.addEventListener('click', closeMenu);
-        menu.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', closeMenu);
-        });
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape') closeMenu();
-        });
-      }
-
     });
 
 
   </script>
+<script src="js/mobile-menu.js"></script>
 <script src="js/footer-accordion.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/quick-add.js"></script>
 <script src="js/catalog-view.js"></script>
 <script src="js/story-video.js"></script>
+  <script src="js/reviews-chat.js"></script>
 </body>
 </html>

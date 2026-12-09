@@ -3,71 +3,64 @@ document.addEventListener('DOMContentLoaded', () => {
     const toggle = nav.querySelector('[data-mobile-toggle]');
     const menu = nav.querySelector('[data-mobile-menu]');
     const backdrop = nav.querySelector('[data-mobile-backdrop]');
-
-    if (!toggle || !menu || !backdrop || nav.dataset.mobileMenuReady === 'true') {
-      return;
-    }
+    if (!toggle || !menu || !backdrop || nav.dataset.mobileMenuReady === 'true') return;
 
     nav.dataset.mobileMenuReady = 'true';
+    let gender = 'hombre';
 
-    menu.querySelectorAll('.mobile-menu-panel__group').forEach((group) => {
-      const summary = group.querySelector('.mobile-menu-panel__summary');
-      const subnav = group.querySelector('.mobile-menu-panel__subnav');
+    const renderMenu = () => {
+      const categoryArea = gender === 'mujer'
+        ? '<div class="menu-coming-soon" role="status">PRÓXIMAMENTE</div>'
+        : `
+          <nav class="menu-category-links" aria-label="Categorías de Hombre">
+            <a href="remeras.html">Remeras</a>
+            <a href="pantalones.html">Pantalones</a>
+            <a href="buzos.html">Buzos</a>
+            <a href="polo-verde.html">Polos</a>
+            <a href="polo-bordo.html">Camisas</a>
+          </nav>`;
 
-      if (!summary || !subnav) return;
+      menu.innerHTML = `
+        <div class="mobile-menu-panel__inner">
+          <div class="menu-gender-tabs" role="tablist" aria-label="Elegir colección">
+            <button type="button" role="tab" data-menu-gender="hombre" aria-selected="${gender === 'hombre'}" class="${gender === 'hombre' ? 'is-active' : ''}">Hombre</button>
+            <button type="button" role="tab" data-menu-gender="mujer" aria-selected="${gender === 'mujer'}" class="${gender === 'mujer' ? 'is-active' : ''}">Mujer</button>
+          </div>
 
-      const setSubnavHeight = (height) => {
-        subnav.style.height = `${height}px`;
-      };
+          <section class="menu-primary-card" aria-label="${gender === 'hombre' ? 'Categorías de Hombre' : 'Colección Mujer'}">
+            ${categoryArea}
+          </section>
 
-      if (group.open) {
-        group.classList.add('is-open');
-        summary.setAttribute('aria-expanded', 'true');
-        subnav.style.height = 'auto';
-      } else {
-        summary.setAttribute('aria-expanded', 'false');
-        setSubnavHeight(0);
-      }
+          <a class="menu-wide-link" href="index.html#story">Nuestra historia</a>
+          <a class="menu-wide-link" href="index.html#contact">Políticas</a>
+          <a class="menu-wide-link" href="index.html#size-guide">Talles</a>
 
-      summary.addEventListener('click', (event) => {
-        event.preventDefault();
+          <div class="menu-editorial-grid" aria-label="Explorar Feel Nothing">
+            <a href="remeras.html" class="menu-editorial-card">
+              <img src="img/catalogo remeras.png" alt="Colección de remeras Feel Nothing">
+              <span>Streetwear esencial</span>
+            </a>
+            <a href="buzos.html" class="menu-editorial-card">
+              <img src="img/catalogo buzos.png" alt="Colección de buzos Feel Nothing">
+              <span>La colección</span>
+            </a>
+          </div>
 
-        const isOpen = group.classList.contains('is-open');
-        subnav.style.transition = '';
+          <div class="menu-socials" aria-label="Redes sociales">
+            <a href="https://instagram.com/feelnothing.arg" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://wa.me/5493413045521" target="_blank" rel="noopener noreferrer">Whatsapp</a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">Tiktok</a>
+          </div>
+        </div>`;
 
-        if (isOpen) {
-          setSubnavHeight(subnav.scrollHeight);
-          subnav.offsetHeight;
-          group.classList.remove('is-open');
-          summary.setAttribute('aria-expanded', 'false');
-          setSubnavHeight(0);
-
-          const finishClose = (transitionEvent) => {
-            if (transitionEvent.propertyName !== 'height') return;
-            group.open = false;
-            subnav.removeEventListener('transitionend', finishClose);
-          };
-
-          subnav.addEventListener('transitionend', finishClose);
-          return;
-        }
-
-        group.open = true;
-        group.classList.add('is-open');
-        summary.setAttribute('aria-expanded', 'true');
-        setSubnavHeight(0);
-        subnav.offsetHeight;
-        setSubnavHeight(subnav.scrollHeight);
-
-        const finishOpen = (transitionEvent) => {
-          if (transitionEvent.propertyName !== 'height') return;
-          subnav.style.height = 'auto';
-          subnav.removeEventListener('transitionend', finishOpen);
-        };
-
-        subnav.addEventListener('transitionend', finishOpen);
+      menu.querySelectorAll('[data-menu-gender]').forEach((button) => {
+        button.addEventListener('click', () => {
+          gender = button.dataset.menuGender;
+          renderMenu();
+        });
       });
-    });
+      menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+    };
 
     const openMenu = () => {
       menu.classList.add('is-open');
@@ -87,23 +80,9 @@ document.addEventListener('DOMContentLoaded', () => {
       menu.setAttribute('aria-hidden', 'true');
     };
 
-    toggle.addEventListener('click', () => {
-      if (menu.classList.contains('is-open')) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
-
+    renderMenu();
+    toggle.addEventListener('click', () => menu.classList.contains('is-open') ? closeMenu() : openMenu());
     backdrop.addEventListener('click', closeMenu);
-    menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeMenu();
-      }
-    });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
   });
 });

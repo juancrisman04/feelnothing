@@ -36,6 +36,7 @@ const SUPABASE_ORDERS_TABLE = process.env.SUPABASE_ORDERS_TABLE || 'orders';
 const PUBLIC_DIR = __dirname;
 const DATA_DIR = path.join(__dirname, 'data');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
+const REVIEWS_FILE = path.join(DATA_DIR, 'reviews.json');
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -97,6 +98,78 @@ const ensureDatabase = async () => {
     await fs.access(ORDERS_FILE);
   } catch (error) {
     await fs.writeFile(ORDERS_FILE, '[]\n', 'utf8');
+  }
+};
+
+const ensureReviewsDatabase = async () => {
+  await fs.mkdir(DATA_DIR, { recursive: true });
+  try {
+    await fs.access(REVIEWS_FILE);
+  } catch (error) {
+    await fs.writeFile(REVIEWS_FILE, '[]\n', 'utf8');
+  }
+};
+
+const readReviews = async () => {
+  await ensureReviewsDatabase();
+  try {
+    const raw = await fs.readFile(REVIEWS_FILE, 'utf8');
+    const parsed = JSON.parse(raw || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    return [];
+  }
+};
+
+const validateReview = (review) => {
+  if (!review || typeof review !== 'object') return 'La opinión no es válida.';
+  const namePattern = /^[A-Za-zÀ-ÿÑñ\s']{2,40}$/;
+  const firstName = String(review.firstName || '').trim();
+  const lastName = String(review.lastName || '').trim();
+  const comment = String(review.comment || '').trim();
+  const rating = Number(review.rating);
+
+  if (!namePattern.test(firstName) || !namePattern.test(lastName)) return 'Ingresá tu nombre y apellido.';
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return 'Elegí una puntuación de 1 a 5 estrellas.';
+  if (comment.length < 8 || comment.length > 1200) return 'El comentario debe tener entre 8 y 1200 caracteres.';
+  return '';
+};
+
+const handleReviews = async (req, res) => {
+  if (req.method === 'GET') {
+    const reviews = await readReviews();
+    sendJson(res, 200, { ok: true, reviews });
+    return;
+  }
+
+  if (req.method !== 'POST') {
+    sendJson(res, 405, { ok: false, error: 'Método no permitido.' });
+    return;
+  }
+
+  try {
+    const body = await readBody(req);
+    const incomingReview = JSON.parse(body || '{}');
+    const validationError = validateReview(incomingReview);
+    if (validationError) {
+      sendJson(res, 400, { ok: false, error: validationError });
+      return;
+    }
+
+    const review = {
+      id: `FN-R-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      firstName: String(incomingReview.firstName).trim().replace(/\s+/g, ' '),
+      lastName: String(incomingReview.lastName).trim().replace(/\s+/g, ' '),
+      rating: Number(incomingReview.rating),
+      comment: String(incomingReview.comment).trim().replace(/\s+/g, ' '),
+      createdAt: new Date().toISOString()
+    };
+    const reviews = await readReviews();
+    reviews.unshift(review);
+    await fs.writeFile(REVIEWS_FILE, `${JSON.stringify(reviews, null, 2)}\n`, 'utf8');
+    sendJson(res, 201, { ok: true, review });
+  } catch (error) {
+    sendJson(res, 500, { ok: false, error: 'No se pudo guardar la opinión.' });
   }
 };
 
@@ -346,6 +419,11 @@ const serveStatic = async (req, res) => {
 const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && req.url === '/api/orders') {
     await handleOrder(req, res);
+    return;
+  }
+
+  if ((req.method === 'GET' || req.method === 'POST') && req.url.split('?')[0] === '/api/reviews') {
+    await handleReviews(req, res);
     return;
   }
 
