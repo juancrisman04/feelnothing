@@ -165,7 +165,7 @@ body.menu-open .site-header__shell { border-radius: 0 0 12px 12px !important; bo
 .menu-category-links { display: grid; align-content: start; width: 100%; }
 .menu-category-links a { display: flex; align-items: center; min-height: 2.45rem; padding: .2rem .05rem; border-bottom: 1px solid rgba(0,0,0,.065); font-size: .8rem; font-weight: 700; text-transform: uppercase; }
 .menu-coming-soon { display: grid; height: 100%; place-items: center; font-size: clamp(1.15rem, 6vw, 1.7rem); font-weight: 800; letter-spacing: -.04em; }
-.menu-wide-link { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; padding: .55rem 1rem; font-size: .76rem; font-weight: 700; }
+.menu-wide-link { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; padding: .55rem 1rem; font-size: .78rem; font-weight: 700; }
 .menu-editorial-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
 .menu-editorial-card { display: block; overflow: hidden; aspect-ratio: .78; border-radius: .55rem; background: #e5e5e2; }
 .menu-editorial-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
