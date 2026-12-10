@@ -176,6 +176,12 @@ body.menu-open .site-header__shell { border-radius: 0 0 12px 12px !important; bo
 .menu-socials { display: flex; min-height: 2.55rem; align-items: center; justify-content: space-around; padding: .45rem .35rem; }
 .menu-socials a { font-size: .65rem; font-weight: 700; }
 
+@media (max-width: 767px) {
+  .mobile-menu-panel,
+  .mobile-menu-panel.is-open,
+  body.menu-open .mobile-menu-panel { top: calc(1rem + 4.95rem); }
+}
+
 @media (min-width: 768px) {
   #products .products-showcase-grid { grid-template-columns: repeat(5, minmax(0,1fr)); }
 }
