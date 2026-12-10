@@ -151,16 +151,16 @@ body.menu-open .mobile-menu-panel {
 .mobile-menu-panel.is-open,
 body.menu-open .mobile-menu-panel.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
 body.menu-open .site-header__shell { border-radius: 0 0 12px 12px !important; box-shadow: none !important; }
-.mobile-menu-panel__inner { display: grid; gap: .68rem; padding: .68rem .85rem .65rem; opacity: 1; transform: none; }
-.menu-gender-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.mobile-menu-panel__inner { display: grid; gap: .68rem; padding: .68rem .65rem .65rem; opacity: 1; transform: none; }
+.menu-gender-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
 .menu-gender-tabs button,
 .menu-wide-link,
 .menu-info-card,
 .menu-locale,
 .menu-socials { border: 0; border-radius: .72rem; background: rgba(255,255,255,.95); color: #111; }
-.menu-gender-tabs button { min-height: 2.5rem; padding: .45rem .8rem; text-align: left; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
+.menu-gender-tabs button { min-height: 2.5rem; padding: .45rem 1.25rem; text-align: left; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
 .menu-gender-tabs button:not(.is-active) { background: rgba(235,234,232,.9); color: #b8b7b5; }
-.menu-gender-tabs button.is-active { background: #fff; color: #111; }
+.menu-gender-tabs button.is-active { background: #f9f9f9; color: #111; }
 .menu-primary-card { box-sizing: border-box; height: calc(12.25rem + 1.8rem); padding: .9rem; border-radius: .82rem; background: rgba(255,255,255,.96); }
 .menu-category-links { display: grid; align-content: start; width: 100%; }
 .menu-category-links a { display: flex; align-items: center; min-height: 2.45rem; padding: .2rem .05rem; border-bottom: 1px solid rgba(0,0,0,.065); font-size: .8rem; font-weight: 700; text-transform: uppercase; }
