@@ -174,7 +174,7 @@ body.menu-open .site-header__shell { border-radius: 0 0 12px 12px !important; bo
 .menu-locale { display: flex; min-height: 2.55rem; align-items: center; justify-content: space-between; padding: .55rem 1rem; font-size: .7rem; font-weight: 600; }
 .menu-locale span:last-child { font-size: 1.5rem; font-weight: 400; }
 .menu-socials { display: flex; min-height: 2.55rem; align-items: center; justify-content: space-around; padding: .45rem .35rem; }
-.menu-socials a { font-size: .65rem; font-weight: 700; }
+.menu-socials a { font-size: .78rem; font-weight: 700; }
 
 @media (max-width: 767px) {
   .mobile-menu-panel,
