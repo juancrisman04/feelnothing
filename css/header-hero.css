@@ -151,7 +151,7 @@ body.menu-open .mobile-menu-panel {
 .mobile-menu-panel.is-open,
 body.menu-open .mobile-menu-panel.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
 body.menu-open .site-header__shell { border-radius: 0 0 12px 12px !important; box-shadow: none !important; }
-.mobile-menu-panel__inner { display: grid; gap: .68rem; padding: .5rem .65rem .65rem; opacity: 1; transform: none; }
+.mobile-menu-panel__inner { display: grid; gap: .68rem; padding: .5rem .78rem .65rem; opacity: 1; transform: none; }
 .menu-gender-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
 .menu-gender-tabs button,
 .menu-wide-link,
@@ -181,7 +181,7 @@ body.menu-open .site-header__shell { border-radius: 0 0 12px 12px !important; bo
 }
 
 @media (min-width: 768px) {
-  .mobile-menu-panel__inner { padding: .5rem .9rem .9rem; }
+  .mobile-menu-panel__inner { padding: .5rem 1rem .9rem; }
   .menu-primary-card { height: calc(12.25rem + 2.2rem); padding: 1.1rem; }
   .menu-category-links a { font-size: .9rem; }
 }
