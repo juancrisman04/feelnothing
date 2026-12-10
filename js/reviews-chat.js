@@ -147,19 +147,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
   reviewTab.addEventListener('click', openReviews);
   let previousScrollY = window.scrollY;
+  let scrollIntent = 0;
+  let scrollFramePending = false;
   window.addEventListener('scroll', () => {
-    const currentScrollY = window.scrollY;
-    const scrollDelta = currentScrollY - previousScrollY;
+    if (scrollFramePending) return;
+    scrollFramePending = true;
 
-    if (currentScrollY <= 48) {
-      reviewTab.classList.remove('is-scroll-hidden');
-    } else if (scrollDelta > 3) {
-      reviewTab.classList.add('is-scroll-hidden');
-    } else if (scrollDelta < -3) {
-      reviewTab.classList.remove('is-scroll-hidden');
-    }
+    window.requestAnimationFrame(() => {
+      const currentScrollY = window.scrollY;
+      const scrollDelta = currentScrollY - previousScrollY;
+      previousScrollY = currentScrollY;
+      scrollFramePending = false;
 
-    previousScrollY = currentScrollY;
+      if (currentScrollY <= 48) {
+        scrollIntent = 0;
+        reviewTab.classList.remove('is-scroll-hidden');
+        return;
+      }
+
+      if (!scrollDelta) return;
+      scrollIntent = Math.sign(scrollDelta) === Math.sign(scrollIntent)
+        ? scrollIntent + scrollDelta
+        : scrollDelta;
+
+      if (scrollIntent >= 14) {
+        reviewTab.classList.add('is-scroll-hidden');
+        scrollIntent = 0;
+      } else if (scrollIntent <= -14) {
+        reviewTab.classList.remove('is-scroll-hidden');
+        scrollIntent = 0;
+      }
+    });
   }, { passive: true });
 
   document.querySelectorAll('[data-review-close]').forEach((button) => button.addEventListener('click', closeReviews));
