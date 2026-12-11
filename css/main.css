@@ -6424,6 +6424,9 @@ body.catalog-page-body {
 
 .catalog-page__image-modes {
   gap: 0.12rem;
+  padding: 0.16rem;
+  border-radius: 0.75rem;
+  background: #eee8e1;
 }
 
 .catalog-page__title {
@@ -6462,11 +6465,11 @@ body.catalog-page-body {
 
 .catalog-page__image-modes .catalog-page__control {
   border-radius: 50%;
-  background: #eee8e1;
+  background: transparent;
 }
 
 .catalog-page__image-modes .catalog-page__control.is-active {
-  background: #e3d9ce;
+  background: #ffffff;
 }
 
 .catalog-page .catalog-page__control svg {
@@ -6474,43 +6477,26 @@ body.catalog-page-body {
   height: 1rem;
 }
 
-body.catalog-page-body .site-header__ticker {
-  background: #f1efec;
-}
-
-body.catalog-page-body .site-header__shell {
-  background: #ffffff;
-}
-
 body.catalog-page-body {
   background: #efefed;
 }
 
-body.catalog-page-body .site-header {
-  padding: 0.42rem !important;
-  border-radius: 0.85rem;
-  background: #efefed;
-}
-
-body.catalog-page-body .site-header__ticker {
-  border-radius: 0.58rem 0.58rem 0 0;
-}
-
-body.catalog-page-body .site-header__shell {
-  border-radius: 0 0 0.58rem 0.58rem;
-}
-
 .catalog-page {
+  width: 100%;
+  max-width: none;
   margin-top: 10.5rem;
-  padding-top: 0.5rem;
+  padding: 0.5rem max(1rem, calc((100% - 80rem) / 2)) 4rem;
   border-radius: 0.85rem 0.85rem 0 0;
+  box-sizing: border-box;
   background: #ffffff;
 }
 
 @media (max-width: 767px) {
   .catalog-page {
+    width: 100%;
+    max-width: none;
     margin-top: 10.5rem;
-    padding-top: 0.5rem;
+    padding: 0.5rem 1rem 4rem;
   }
 
   .catalog-page__hero {
