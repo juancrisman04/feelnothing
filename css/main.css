@@ -6483,13 +6483,13 @@ body.catalog-page-body .site-header__shell {
 }
 
 body.catalog-page-body {
-  background: #ffffff;
+  background: #efefed;
 }
 
 body.catalog-page-body .site-header {
   padding: 0.42rem !important;
   border-radius: 0.85rem;
-  background: #e8e8e6;
+  background: #efefed;
 }
 
 body.catalog-page-body .site-header__ticker {
@@ -6501,12 +6501,16 @@ body.catalog-page-body .site-header__shell {
 }
 
 .catalog-page {
+  margin-top: 10.5rem;
+  padding-top: 0.5rem;
+  border-radius: 0.85rem 0.85rem 0 0;
   background: #ffffff;
 }
 
 @media (max-width: 767px) {
   .catalog-page {
-    padding-top: 7.2rem;
+    margin-top: 10.5rem;
+    padding-top: 0.5rem;
   }
 
   .catalog-page__hero {
