@@ -6,14 +6,8 @@ const typeTriggers = document.querySelectorAll("[data-catalog-view-type]");
 if (catalogGrid && viewTriggers.length) {
   const setCatalogView = (columns) => {
     catalogGrid.dataset.catalogViewColumns = columns;
-
-    if (columns === "1") {
-      catalogGrid.classList.add("grid-cols-1");
-      catalogGrid.classList.remove("grid-cols-2");
-    } else {
-      catalogGrid.classList.add("grid-cols-2");
-      catalogGrid.classList.remove("grid-cols-1");
-    }
+    catalogGrid.classList.remove("grid-cols-1", "grid-cols-2", "grid-cols-3", "lg:grid-cols-4");
+    catalogGrid.classList.add(`grid-cols-${columns}`);
 
     viewTriggers.forEach((trigger) => {
       const isActive = trigger.dataset.catalogViewTrigger === columns;
