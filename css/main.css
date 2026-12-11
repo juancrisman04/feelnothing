@@ -6481,10 +6481,16 @@ body.catalog-page-body {
   background: #efefed;
 }
 
+body.catalog-page-body .site-header,
+body.catalog-page-body .site-header__ticker,
+body.catalog-page-body .site-header__shell {
+  background: #ffffff;
+}
+
 .catalog-page {
   width: 100%;
   max-width: none;
-  margin-top: 10.5rem;
+  margin-top: 5.4rem;
   padding: 0.5rem max(1rem, calc((100% - 80rem) / 2)) 4rem;
   border-radius: 0.85rem 0.85rem 0 0;
   box-sizing: border-box;
@@ -6495,7 +6501,7 @@ body.catalog-page-body {
   .catalog-page {
     width: 100%;
     max-width: none;
-    margin-top: 10.5rem;
+    margin-top: 5.4rem;
     padding: 0.5rem 1rem 4rem;
   }
 
