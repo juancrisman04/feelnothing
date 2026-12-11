@@ -6460,7 +6460,7 @@ body.catalog-page-body {
 .catalog-page {
   width: 100%;
   max-width: none;
-  margin-top: 8.5rem;
+  margin-top: 8rem;
   padding: 0.5rem max(1rem, calc((100% - 80rem) / 2)) 4rem;
   border-radius: 0;
   box-sizing: border-box;
@@ -6471,7 +6471,7 @@ body.catalog-page-body {
   .catalog-page {
     width: 100%;
     max-width: none;
-    margin-top: 8.5rem;
+    margin-top: 8rem;
     padding: 0.5rem 1rem 4rem;
   }
 
