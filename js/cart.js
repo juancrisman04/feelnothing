@@ -269,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }).filter((item) => item.title && item.priceText && item.image && !cartUrls.has(new URL(item.url, window.location.href).pathname));
 
     const fallback = [
-      { title: 'REMERA YOUR FEEL', priceText: '$28.000', url: 'remera-your-fn-beige.html', image: 'imgremeras/beige-1.png' },
+      { title: 'REMERA YOUR FEEL', priceText: '$30.000', url: 'remera-your-fn-beige.html', image: 'imgremeras/beige-1.png' },
       { title: 'PANT AZUL', priceText: '$48.000', url: 'pantalon-baggy-azul.html', image: 'imgpantalones/jean azul 1.png' },
       { title: 'BUZO UNRULY SCENE', priceText: '$48.500', url: 'buzo-unruly-scene.html', image: 'imgbuzos/buzo negro 1.png' },
       { title: 'POLO VERDE', priceText: '$46.000', url: 'polo-verde.html', image: 'imgbuzos/polo verde 1.png' }
