@@ -2,6 +2,8 @@ const http = require('http');
 const fsSync = require('fs');
 const fs = require('fs/promises');
 const path = require('path');
+const zlib = require('zlib');
+const { promisify } = require('util');
 
 const loadEnv = () => {
   try {
@@ -37,6 +39,14 @@ const PUBLIC_DIR = __dirname;
 const DATA_DIR = path.join(__dirname, 'data');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 const REVIEWS_FILE = path.join(DATA_DIR, 'reviews.json');
+const gzip = promisify(zlib.gzip);
+const compressibleTypes = new Set([
+  'text/html; charset=utf-8',
+  'text/css; charset=utf-8',
+  'text/javascript; charset=utf-8',
+  'image/svg+xml'
+]);
+const publicExtensions = new Set(['.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.mov', '.mp4']);
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -126,10 +136,12 @@ const validateReview = (review) => {
   const namePattern = /^[A-Za-zÀ-ÿÑñ\s']{2,40}$/;
   const firstName = String(review.firstName || '').trim();
   const lastName = String(review.lastName || '').trim();
+  const email = String(review.email || '').trim();
   const comment = String(review.comment || '').trim();
   const rating = Number(review.rating);
 
   if (!namePattern.test(firstName) || !namePattern.test(lastName)) return 'Ingresá tu nombre y apellido.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Ingresá un correo electrónico válido.';
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) return 'Elegí una puntuación de 1 a 5 estrellas.';
   if (comment.length < 8 || comment.length > 1200) return 'El comentario debe tener entre 8 y 1200 caracteres.';
   return '';
@@ -394,25 +406,80 @@ const handleOrder = async (req, res) => {
 };
 
 const serveStatic = async (req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host}`);
-  const cleanPath = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
-  const filePath = path.normalize(path.join(PUBLIC_DIR, cleanPath));
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  } catch (error) {
+    res.writeHead(400);
+    res.end('Bad request');
+    return;
+  }
 
-  if (!filePath.startsWith(PUBLIC_DIR) || filePath.includes(`${path.sep}.git${path.sep}`) || filePath.includes(`${path.sep}data${path.sep}`)) {
-    res.writeHead(403);
-    res.end('Forbidden');
+  const relativePath = pathname === '/' ? 'index.html' : pathname.replace(/^[/\\]+/, '');
+  const filePath = path.resolve(PUBLIC_DIR, relativePath);
+  const relativeToRoot = path.relative(PUBLIC_DIR, filePath);
+  const pathParts = relativeToRoot.split(path.sep);
+  const extension = path.extname(filePath).toLowerCase();
+
+  if (
+    !relativeToRoot ||
+    relativeToRoot.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relativeToRoot) ||
+    pathParts.some((part) => part.startsWith('.')) ||
+    pathParts.some((part) => part.toLowerCase() === 'data') ||
+    (extension === '.js' && pathParts[0] !== 'js') ||
+    (extension === '.css' && pathParts[0] !== 'css') ||
+    !publicExtensions.has(extension)
+  ) {
+    res.writeHead(404);
+    res.end('Not found');
     return;
   }
 
   try {
-    const file = await fs.readFile(filePath);
-    res.writeHead(200, {
-      'Content-Type': mimeTypes[path.extname(filePath).toLowerCase()] || 'application/octet-stream'
+    const [file, stats] = await Promise.all([fs.readFile(filePath), fs.stat(filePath)]);
+    const etag = `W/"${stats.size.toString(16)}-${stats.mtimeMs.toString(16)}"`;
+    const contentType = mimeTypes[extension] || 'application/octet-stream';
+
+    if (req.headers['if-none-match'] === etag) {
+      const headers = { ETag: etag, 'Cache-Control': extension === '.html' ? 'no-cache' : 'public, max-age=3600' };
+      if (compressibleTypes.has(contentType)) headers.Vary = 'Accept-Encoding';
+      res.writeHead(304, headers);
+      res.end();
+      return;
+    }
+
+    const headers = {
+      'Content-Type': contentType,
+      'Cache-Control': extension === '.html' ? 'no-cache' : 'public, max-age=3600',
+      ETag: etag,
+      'Last-Modified': stats.mtime.toUTCString()
+    };
+    let responseBody = file;
+
+    if (compressibleTypes.has(contentType)) headers.Vary = 'Accept-Encoding';
+    const acceptsGzip = (req.headers['accept-encoding'] || '').split(',').some((encoding) => {
+      const [name, ...parameters] = encoding.trim().toLowerCase().split(';');
+      const quality = parameters.find((parameter) => parameter.trim().startsWith('q='));
+      return name === 'gzip' && (!quality || Number(quality.trim().slice(2)) > 0);
     });
-    res.end(file);
+
+    if (compressibleTypes.has(contentType) && file.length >= 1024 && acceptsGzip) {
+      responseBody = await gzip(file);
+      headers['Content-Encoding'] = 'gzip';
+    }
+
+    headers['Content-Length'] = responseBody.length;
+    res.writeHead(200, headers);
+    res.end(req.method === 'HEAD' ? undefined : responseBody);
   } catch (error) {
-    res.writeHead(404);
-    res.end('Not found');
+    if (error.code === 'ENOENT' || error.code === 'ENOTDIR') {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
+    res.writeHead(500);
+    res.end('Internal server error');
   }
 };
 

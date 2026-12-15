@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "id": "FN-DEMO-001",
+    "firstName": "Camila",
+    "lastName": "Ríos",
+    "rating": 5,
+    "comment": "Me encantó la calidad de la remera y el calce. Llegó todo impecable, seguro vuelvo a comprar.",
+    "createdAt": "2026-12-12T15:30:00.000Z",
+    "isDemo": true
+  },
+  {
+    "id": "FN-DEMO-002",
+    "firstName": "Tomás",
+    "lastName": "Fernández",
+    "rating": 5,
+    "comment": "El buzo es súper cómodo y la tela se siente buenísima. Me ayudaron con el talle por WhatsApp y me quedó perfecto.",
+    "createdAt": "2026-12-10T18:15:00.000Z",
+    "isDemo": true
+  },
+  {
+    "id": "FN-DEMO-003",
+    "firstName": "Lucía",
+    "lastName": "Benítez",
+    "rating": 4,
+    "comment": "Muy buena atención y el pedido llegó en perfecto estado. La bermuda tiene un calce genial.",
+    "createdAt": "2026-12-08T13:00:00.000Z",
+    "isDemo": true
+  },
+  {
+    "id": "FN-DEMO-004",
+    "firstName": "Diego",
+    "lastName": "Aguirre",
+    "rating": 5,
+    "comment": "La remera tiene un calce buenísimo y la tela es muy cómoda. Me gustó mucho cómo queda.",
+    "createdAt": "2026-12-06T16:20:00.000Z",
+    "isDemo": true
+  },
+  {
+    "id": "FN-DEMO-005",
+    "firstName": "Sofía",
+    "lastName": "Martínez",
+    "rating": 4,
+    "comment": "Me encantó el diseño del buzo y la atención para elegir el talle fue muy buena.",
+    "createdAt": "2026-12-04T11:45:00.000Z",
+    "isDemo": true
+  }
+]

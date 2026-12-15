@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <p class="reviews-dialog__eyebrow">FEEL NOTHING COMMUNITY</p>
           <h2 id="reviews-title">Opiniones de la comunidad</h2>
         </div>
-        <button type="button" class="reviews-dialog__close" data-review-close aria-label="Cerrar opiniones">×</button>
+        <button type="button" class="reviews-dialog__close" data-review-close aria-label="Cerrar opiniones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m19 5-14 14M5 5l14 14"></path></svg></button>
       </header>
       <div class="reviews-dialog__scroll">
         <section class="reviews-summary" aria-label="Resumen de opiniones">
@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="review-form__names">
             <label>Nombre<input name="firstName" type="text" maxlength="40" autocomplete="given-name" required></label>
             <label>Apellido<input name="lastName" type="text" maxlength="40" autocomplete="family-name" required></label>
+            <label>Correo electrónico<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
           </div>
           <fieldset class="review-rating">
             <legend>Tu puntuación</legend>
@@ -36,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <label class="review-form__comment">Comentario<textarea name="comment" rows="4" maxlength="1200" minlength="8" placeholder="¿Qué te pareció tu experiencia con Feel Nothing?" required></textarea></label>
           <p class="review-form__error" data-review-error role="alert"></p>
           <button type="submit" class="reviews-submit">Publicar opinión</button>
-          <p class="review-form__privacy">Solo pedimos tu nombre, apellido, puntuación y comentario.</p>
+          <p class="review-form__privacy">Tu correo es obligatorio y no se mostrará junto a tu opinión.</p>
         </form>
         <p class="reviews-status" data-review-status role="status" aria-live="polite"></p>
         <div class="reviews-list" data-reviews-list aria-live="polite"></div>
@@ -46,23 +47,26 @@ document.addEventListener('DOMContentLoaded', () => {
     <button type="button" class="chat-launcher" data-chat-open aria-label="Abrir chat de Feel Nothing">
       <img src="img/feel-nothing-chat.png" alt="" aria-hidden="true">
     </button>
+    <div class="chat-backdrop" data-chat-backdrop aria-hidden="true"></div>
     <section class="chat-panel" data-chat-panel aria-label="Chat de Feel Nothing" aria-hidden="true">
       <header class="chat-panel__header">
         <div><h2>FEELNOTHING</h2><p>Pedidos, envíos, devoluciones y talles</p></div>
-        <button type="button" class="chat-panel__close" data-chat-close aria-label="Cerrar chat">×</button>
+        <button type="button" class="chat-panel__close" data-chat-close aria-label="Cerrar chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m19 5-14 14M5 5l14 14"></path></svg></button>
       </header>
       <div class="chat-messages" data-chat-messages aria-live="polite" aria-relevant="additions">
         <div class="chat-message chat-message--assistant">
           <p>¡Hola! Soy el asistente de Feel Nothing 🤍 ¿En qué puedo ayudarte?</p>
           <time data-chat-greeting-time></time>
         </div>
+        <div class="chat-quick-questions" data-chat-quick-questions aria-label="Preguntas frecuentes">
+          <button type="button" class="chat-quick-question">¿Dónde está mi pedido?</button>
+          <button type="button" class="chat-quick-question">Quiero hacer un cambio o devolución</button>
+          <button type="button" class="chat-quick-question">¿Qué talle me recomiendan?</button>
+          <button type="button" class="chat-quick-question">Envíos y plazos de entrega</button>
+        </div>
       </div>
       <form class="chat-composer" data-chat-form>
-        <button type="button" class="chat-attach" data-chat-attach aria-label="Adjuntar un archivo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-8.8 8.8a5.1 5.1 0 0 1-7.2-7.2l9.2-9.2a3.4 3.4 0 0 1 4.8 4.8l-9.2 9.2a1.7 1.7 0 0 1-2.4-2.4l8.1-8.1"></path></svg>
-        </button>
-        <input type="file" data-chat-file hidden>
-        <label class="chat-composer__input"><span class="sr-only">Escribí un mensaje</span><input type="text" data-chat-input placeholder="Escribí tu mensaje…" autocomplete="off"></label>
+        <label class="chat-composer__input"><input type="text" data-chat-input aria-label="Mensaje" autocomplete="off"></label>
         <button type="submit" class="chat-send" aria-label="Enviar mensaje">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
         </button>
@@ -77,7 +81,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const reviewList = document.querySelector('[data-reviews-list]');
   const reviewError = document.querySelector('[data-review-error]');
   const reviewStatus = document.querySelector('[data-review-status]');
-  let reviews = [];
+  const demoReviews = [
+    { id: 'FN-DEMO-001', firstName: 'Camila', lastName: 'Ríos', rating: 5, comment: 'Me encantó la calidad de la remera y el calce. Llegó todo impecable, seguro vuelvo a comprar.', createdAt: '2026-12-12T15:30:00.000Z', isDemo: true },
+    { id: 'FN-DEMO-002', firstName: 'Tomás', lastName: 'Fernández', rating: 5, comment: 'El buzo es súper cómodo y la tela se siente buenísima. Me ayudaron con el talle por WhatsApp y me quedó perfecto.', createdAt: '2026-12-10T18:15:00.000Z', isDemo: true },
+    { id: 'FN-DEMO-003', firstName: 'Lucía', lastName: 'Benítez', rating: 4, comment: 'Muy buena atención y el pedido llegó en perfecto estado. La bermuda tiene un calce genial.', createdAt: '2026-12-08T13:00:00.000Z', isDemo: true },
+    { id: 'FN-DEMO-004', firstName: 'Diego', lastName: 'Aguirre', rating: 5, comment: 'La remera tiene un calce buenísimo y la tela es muy cómoda. Me gustó mucho cómo queda.', createdAt: '2026-12-06T16:20:00.000Z', isDemo: true },
+    { id: 'FN-DEMO-005', firstName: 'Sofía', lastName: 'Martínez', rating: 4, comment: 'Me encantó el diseño del buzo y la atención para elegir el talle fue muy buena.', createdAt: '2026-12-04T11:45:00.000Z', isDemo: true }
+  ];
+  let reviews = [...demoReviews];
   let previousFocus = null;
 
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -90,15 +101,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const starsLabel = (rating) => '★'.repeat(rating) + '☆'.repeat(5 - rating);
 
   const renderReviews = () => {
-    const total = reviews.length;
-    const average = total ? reviews.reduce((sum, item) => sum + Number(item.rating), 0) / total : 0;
+    const publishedReviews = reviews.filter((review) => !review.isDemo);
+    const total = publishedReviews.length;
+    const average = total ? publishedReviews.reduce((sum, item) => sum + Number(item.rating), 0) / total : 0;
     document.querySelector('[data-review-average]').textContent = total ? average.toFixed(2) : '—';
     document.querySelector('[data-review-summary-stars]').textContent = total ? `${'★'.repeat(Math.round(average))}${'☆'.repeat(5 - Math.round(average))}` : '☆☆☆☆☆';
     document.querySelector('[data-review-summary-stars]').setAttribute('aria-label', total ? `${average.toFixed(2)} de 5 estrellas` : 'Sin puntuaciones todavía');
-    document.querySelector('[data-review-total]').textContent = total === 1 ? 'Basado en 1 opinión' : total ? `Basado en ${total} opiniones` : 'Sé la primera persona en dejar una opinión';
+    document.querySelector('[data-review-total]').textContent = total === 1
+      ? 'Basado en 1 opinión'
+      : total
+        ? `Basado en ${total} opiniones`
+        : reviews.length
+          ? `${reviews.length} comentarios de muestra`
+          : 'Sé la primera persona en dejar una opinión';
     const bars = document.querySelector('[data-review-bars]');
     bars.innerHTML = [5, 4, 3, 2, 1].map((star) => {
-      const count = reviews.filter((review) => Number(review.rating) === star).length;
+      const count = publishedReviews.filter((review) => Number(review.rating) === star).length;
       const width = total ? (count / total) * 100 : 0;
       return `<div class="reviews-bar-row"><span>${star} <b>★</b></span><span class="reviews-bar"><i style="width:${width}%"></i></span><span>${count}</span></div>`;
     }).join('');
@@ -108,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
     reviewList.innerHTML = sortedReviews.length
       ? sortedReviews.map((review) => `
         <article class="review-card">
-          <div class="review-card__top"><strong>${escapeHtml(review.firstName)} ${escapeHtml(review.lastName)}</strong><time>${dateLabel(review.createdAt)}</time></div>
+          <div class="review-card__top"><strong>${escapeHtml(review.firstName)} ${escapeHtml(review.lastName)}</strong><span class="review-card__meta">${review.isDemo ? '<span class="review-demo-badge">Ejemplo</span>' : ''}<time>${dateLabel(review.createdAt)}</time></span></div>
           <div class="review-card__stars" aria-label="${Number(review.rating)} de 5 estrellas">${starsLabel(Number(review.rating))}</div>
           <p>${escapeHtml(review.comment)}</p>
         </article>`).join('')
@@ -120,10 +138,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const response = await fetch('/api/reviews', { headers: { Accept: 'application/json' } });
       const payload = await response.json();
       if (!response.ok || !payload.ok) throw new Error(payload.error || 'No se pudieron cargar las opiniones.');
-      reviews = Array.isArray(payload.reviews) ? payload.reviews : [];
-      reviewStatus.textContent = '';
+      const publishedReviews = Array.isArray(payload.reviews) ? payload.reviews : [];
+      const reviewsById = new Map([...demoReviews, ...publishedReviews].map((review) => [review.id, review]));
+      reviews = [...reviewsById.values()];
+      reviewStatus.textContent = publishedReviews.some((review) => !review.isDemo) ? '' : 'Mostrando comentarios de ejemplo.';
     } catch (error) {
-      reviewStatus.textContent = 'No pudimos cargar las opiniones ahora. Volvé a intentarlo en un momento.';
+      reviews = [...demoReviews];
+      reviewStatus.textContent = 'Mostrando comentarios de ejemplo.';
     }
     renderReviews();
   };
@@ -134,6 +155,8 @@ document.addEventListener('DOMContentLoaded', () => {
     reviewOverlay.classList.add('is-open');
     reviewDialog.setAttribute('aria-hidden', 'false');
     document.body.classList.add('reviews-open');
+    reviewStatus.textContent = 'Mostrando comentarios de ejemplo.';
+    renderReviews();
     await loadReviews();
     document.querySelector('[data-review-write]').focus();
   };
@@ -149,6 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let previousScrollY = window.scrollY;
   let scrollIntent = 0;
   let scrollFramePending = false;
+  const mobileViewport = window.matchMedia('(max-width: 600px)');
   window.addEventListener('scroll', () => {
     if (scrollFramePending) return;
     scrollFramePending = true;
@@ -170,10 +194,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ? scrollIntent + scrollDelta
         : scrollDelta;
 
-      if (scrollIntent >= 14) {
+      const hideThreshold = mobileViewport.matches ? 64 : 14;
+      const showThreshold = mobileViewport.matches ? 44 : 14;
+
+      if (scrollIntent >= hideThreshold) {
         reviewTab.classList.add('is-scroll-hidden');
         scrollIntent = 0;
-      } else if (scrollIntent <= -14) {
+      } else if (scrollIntent <= -showThreshold) {
         reviewTab.classList.remove('is-scroll-hidden');
         scrollIntent = 0;
       }
@@ -201,6 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const entry = {
       firstName: String(formData.get('firstName') || '').trim(),
       lastName: String(formData.get('lastName') || '').trim(),
+      email: String(formData.get('email') || '').trim(),
       rating: Number(formData.get('rating')),
       comment: String(formData.get('comment') || '').trim()
     };
@@ -208,8 +236,8 @@ document.addEventListener('DOMContentLoaded', () => {
       reviewError.textContent = 'Elegí una puntuación de estrellas.';
       return;
     }
-    if (!entry.firstName || !entry.lastName || entry.comment.length < 8) {
-      reviewError.textContent = 'Completá nombre, apellido y un comentario de al menos 8 caracteres.';
+    if (!entry.firstName || !entry.lastName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry.email) || entry.comment.length < 8) {
+      reviewError.textContent = 'Completá nombre, apellido, un correo válido y un comentario de al menos 8 caracteres.';
       return;
     }
 
@@ -230,7 +258,9 @@ document.addEventListener('DOMContentLoaded', () => {
       renderReviews();
       reviewForm.hidden = true;
     } catch (error) {
-      reviewError.textContent = error.message || 'No se pudo publicar tu opinión. Intentá de nuevo.';
+      reviewError.textContent = error instanceof TypeError
+        ? 'No se pudo conectar con el servicio de opiniones. Intentá de nuevo más tarde.'
+        : error.message || 'No se pudo publicar tu opinión. Intentá de nuevo.';
     } finally {
       submitButton.disabled = false;
       submitButton.textContent = 'Publicar opinión';
@@ -238,19 +268,23 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const chatLauncher = document.querySelector('[data-chat-open]');
+  const chatBackdrop = document.querySelector('[data-chat-backdrop]');
   const chatPanel = document.querySelector('[data-chat-panel]');
   const chatMessages = document.querySelector('[data-chat-messages]');
   const chatInput = document.querySelector('[data-chat-input]');
   const chatForm = document.querySelector('[data-chat-form]');
+  const quickQuestions = document.querySelector('[data-chat-quick-questions]');
   const chatTime = (date = new Date()) => new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit' }).format(date);
   document.querySelector('[data-chat-greeting-time]').textContent = chatTime();
 
   const setChatOpen = (open) => {
     chatPanel.classList.toggle('is-open', open);
     chatPanel.setAttribute('aria-hidden', String(!open));
+    chatBackdrop.classList.toggle('is-open', open);
+    chatBackdrop.setAttribute('aria-hidden', String(!open));
     chatLauncher.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('chat-open', open);
-    if (open) window.setTimeout(() => chatInput.focus(), 120);
+    window.setTimeout(() => (open ? chatPanel.querySelector('[data-chat-close]') : chatLauncher).focus(), 120);
   };
   const appendChatMessage = (text, from = 'assistant', link = '') => {
     const message = document.createElement('div');
@@ -275,35 +309,36 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const replyFor = (text) => {
     const query = text.toLocaleLowerCase('es');
-    if (/env[ií]o|entrega|c[oó]digo postal|correo/.test(query)) return { text: 'El costo de envío se calcula en el checkout cuando ingresás tu código postal. Antes de confirmar la compra vas a ver el valor final.' };
-    if (/cambio|devoluci[oó]n|reintegro/.test(query)) return { text: 'Para consultas sobre cambios o devoluciones, escribinos por WhatsApp con tu número de pedido y te ayudamos.', link: whatsappUrl };
-    if (/talle|talla|medida/.test(query)) return { text: 'En la ficha de cada prenda vas a encontrar los talles disponibles. Si nos contás qué prenda estás mirando, te orientamos.', link: whatsappUrl };
+    if (/cambio|devoluci[oó]n|reintegro/.test(query)) return { text: '¡Claro! 🤍 Escribinos por WhatsApp con tu número de pedido y contanos qué prenda querés cambiar o devolver. Te ayudamos a coordinarlo.', link: whatsappUrl };
+    if (/talle|talla|medida/.test(query)) return { text: '¡Te ayudamos a elegir! 🤍 En cada prenda podés ver los talles disponibles. Mandanos por WhatsApp qué modelo te gusta y tus medidas, y te orientamos.', link: whatsappUrl };
     if (/pago|cuota|tarjeta|transferencia/.test(query)) return { text: 'Algunas prendas tienen 3 cuotas sin interés. Revisá las opciones disponibles en la ficha del producto y al finalizar la compra.' };
-    if (/pedido|compra|seguimiento|estado/.test(query)) return { text: 'Para consultar el estado de un pedido, escribinos por WhatsApp con tu número de compra.', link: whatsappUrl };
+    if (/pedido|compra|seguimiento|estado/.test(query)) return { text: '¡Hola! 🤍 Para consultar el estado de tu pedido, escribinos por WhatsApp con tu número de compra y te ayudamos a ubicarlo.', link: whatsappUrl };
+    if (/env[ií]o|entrega|c[oó]digo postal|correo|plazo/.test(query)) return { text: 'El costo de envío aparece en el checkout cuando ingresás tu código postal. Para consultar el plazo en tu zona, escribinos por WhatsApp con tu localidad o código postal y te confirmamos.', link: whatsappUrl };
     return { text: 'Puedo orientarte sobre talles, envíos y pagos. Para atención personalizada, escribinos por WhatsApp.', link: whatsappUrl };
   };
 
-  chatLauncher.addEventListener('click', () => setChatOpen(!chatPanel.classList.contains('is-open')));
-  document.querySelector('[data-chat-close]').addEventListener('click', () => setChatOpen(false));
-  chatForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const text = chatInput.value.trim();
-    if (!text) return;
+  const sendChatQuestion = (text) => {
     appendChatMessage(text, 'user');
-    chatInput.value = '';
+    quickQuestions?.remove();
     window.setTimeout(() => {
       const reply = replyFor(text);
       appendChatMessage(reply.text, 'assistant', reply.link || '');
     }, 380);
+  };
+
+  chatLauncher.addEventListener('click', () => setChatOpen(!chatPanel.classList.contains('is-open')));
+  chatBackdrop.addEventListener('click', () => setChatOpen(false));
+  document.querySelector('[data-chat-close]').addEventListener('click', () => setChatOpen(false));
+  quickQuestions?.addEventListener('click', (event) => {
+    const button = event.target.closest('.chat-quick-question');
+    if (button) sendChatQuestion(button.textContent.trim());
   });
-  const fileInput = document.querySelector('[data-chat-file]');
-  document.querySelector('[data-chat-attach]').addEventListener('click', () => fileInput.click());
-  fileInput.addEventListener('change', () => {
-    const file = fileInput.files?.[0];
-    if (!file) return;
-    appendChatMessage(`Archivo seleccionado: ${file.name}`, 'user');
-    appendChatMessage('No podemos revisar archivos desde este chat todavía. Si querés compartirlo, podés enviarlo por WhatsApp.', 'assistant', whatsappUrl);
-    fileInput.value = '';
+  chatForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const text = chatInput.value.trim();
+    if (!text) return;
+    chatInput.value = '';
+    sendChatQuestion(text);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && chatPanel.classList.contains('is-open')) setChatOpen(false);

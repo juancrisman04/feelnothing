@@ -23,6 +23,7 @@ FROM_EMAIL=Feel Nothing <compras@tudominio.com>
 SUPABASE_URL=https://tu-proyecto.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=tu_service_role_key
 SUPABASE_ORDERS_TABLE=orders
+SUPABASE_REVIEWS_TABLE=reviews
 ```
 
 Tabla sugerida en Supabase:
@@ -41,6 +42,8 @@ create table if not exists orders (
 ```
 
 Usa la `service_role key` solo en el servidor, nunca en archivos del navegador.
+
+La API de opiniones está en `api/reviews.js` para despliegues de Vercel y usa la tabla `reviews` de Supabase. Ejecutá `supabase/reviews.sql` una vez en el SQL Editor de Supabase y cargá `SUPABASE_REVIEWS_URL` y `SUPABASE_SECRET_KEY` en las variables de entorno del proyecto desplegado. La URL `SUPABASE_URL` se conserva para pedidos. La función también acepta la clave antigua `SUPABASE_SERVICE_ROLE_KEY`. El correo del cliente se valida al enviar la opinión y no se guarda en la tabla.
 
 ## Estructura
 

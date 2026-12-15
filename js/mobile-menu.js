@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${categoryArea}
           </section>
 
-          <a class="menu-wide-link" href="index.html#story">Nuestra historia</a>
+          <a class="menu-wide-link" href="nuestra-historia.html">Nuestra historia</a>
           <a class="menu-wide-link" href="index.html#contact">Políticas</a>
           <a class="menu-wide-link" href="index.html#size-guide">Talles</a>
 

@@ -259,14 +259,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const cartUrls = new Set(cart.map((item) => {
       try { return new URL(item.url || '', window.location.href).pathname; } catch { return ''; }
     }));
-    const fromPage = Array.from(document.querySelectorAll('.catalog-card')).map((card) => {
-      const image = card.querySelector('[data-product-main]');
-      const title = card.querySelector('h3')?.textContent?.trim();
-      const priceText = card.querySelector('.catalog-card__body p')?.textContent?.trim();
-      const url = card.getAttribute('href') || '';
-      const photo = Array.from(card.querySelectorAll('img')).find((img) => isPhotoOne(img.getAttribute('src')));
-      return { title, priceText, url, image: normalizeCartImage(photo?.getAttribute('src') || image?.dataset.imgLifestyle || image?.dataset.imgProduct || image?.getAttribute('src') || '') };
-    }).filter((item) => item.title && item.priceText && item.image && !cartUrls.has(new URL(item.url, window.location.href).pathname));
+    const fromPage = Array.from(document.querySelectorAll('.catalog-card'))
+      .filter((card) => !cartRecommendations?.contains(card))
+      .map((card) => {
+        const image = card.querySelector('[data-product-main]');
+        const title = card.querySelector('h3')?.textContent?.trim();
+        const priceText = card.querySelector('.catalog-card__body p')?.textContent?.trim();
+        const url = card.getAttribute('href') || '';
+        const photo = Array.from(card.querySelectorAll('img')).find((img) => isPhotoOne(img.getAttribute('src')));
+        return { title, priceText, url, image: normalizeCartImage(photo?.getAttribute('src') || image?.dataset.imgLifestyle || image?.dataset.imgProduct || image?.getAttribute('src') || '') };
+      })
+      .filter((item) => item.title && item.priceText && item.image && !cartUrls.has(new URL(item.url, window.location.href).pathname));
 
     const fallback = [
       { title: 'REMERA YOUR FEEL', priceText: '$30.000', url: 'remera-your-fn-beige.html', image: 'imgremeras/beige-1.png' },
@@ -279,13 +282,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const renderCartRecommendations = (cart) => {
-    if (!cartRecommendations || cart.length === 0) {
-      if (cartRecommendations) cartRecommendations.innerHTML = '';
-      return;
-    }
+    if (!cartRecommendations) return;
     const items = getCartRecommendations(cart);
     cartRecommendations.innerHTML = items.length ? `
-      <h3 class="cart-drawer__recommendations-title">COMPLETA EL LOOK</h3>
+      <h3 class="cart-drawer__recommendations-title">${cart.length === 0 ? 'RECOMENDADOS' : 'COMPLETA EL LOOK'}</h3>
       <div class="cart-drawer__recommendations-track">
         ${items.map((item) => `
           <a class="cart-suggest-card catalog-card" href="${escapeHtml(item.url)}">
@@ -313,6 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cartSubtotal.textContent = formatPrice(subtotal);
     cartCheckout.disabled = cart.length === 0;
     cartCheckout.textContent = 'Pagar';
+    cartDrawer?.classList.toggle('cart-drawer--empty', cart.length === 0);
     cartDrawer?.classList.remove('cart-drawer--checkout');
     cartShipping?.classList.remove('is-hidden');
     updateShippingProgress(subtotal);
@@ -321,19 +322,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cart.length === 0) {
       cartBody.innerHTML = `
         <div class="cart-drawer__empty">
-          <div class="cart-drawer__empty-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="9" cy="20" r="1.6"></circle>
-              <circle cx="17" cy="20" r="1.6"></circle>
-              <path d="M3 4h2.2l2.1 9.1a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8l1.5-6.1H7.1"></path>
-            </svg>
+          <div class="cart-drawer__empty-copy">
+            <h3>Tu carrito está vacío</h3>
+            <p>¿No sabes por dónde empezar?</p>
           </div>
-          <h3>Tu carrito esta vacio</h3>
-          <p>Suma tus prendas favoritas para verlas aca antes de finalizar la compra.</p>
-          <a href="index.html#products" class="cart-drawer__link" data-cart-close>Ver productos</a>
+          <nav class="cart-drawer__empty-categories" aria-label="Explorar categorías">
+            <a href="remeras.html" data-cart-close>REMERAS</a>
+            <a href="buzos.html" data-cart-close>BUZOS</a>
+            <a href="pantalones.html" data-cart-close>PANTALONES</a>
+            <a href="bermudas.html" data-cart-close>BERMUDAS</a>
+            <a href="polo-verde.html" data-cart-close>POLOS</a>
+          </nav>
         </div>
       `;
-      cartHint.textContent = 'Suma tus prendas favoritas para cerrar el pedido.';
+      cartHint.textContent = '';
       bindCloseButtons();
       return;
     }
