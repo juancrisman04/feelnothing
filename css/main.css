@@ -1176,7 +1176,8 @@ body.light-theme .brand-footer {
 
   .brand-footer__wordmark {
     margin-top: 1.5rem;
-    font-size: clamp(2rem, 12.2vw, 5rem);
+    font-size: clamp(3.25rem, 18.5vw, 8rem);
+    letter-spacing: -0.025em;
   }
 }
 
