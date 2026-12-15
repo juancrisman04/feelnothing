@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="reviews-dialog__scroll">
         <section class="reviews-summary" aria-label="Resumen de opiniones">
           <p class="reviews-summary__title">La experiencia Feel Nothing</p>
-          <div class="reviews-summary__score"><span data-review-average>—</span><span class="reviews-stars" data-review-summary-stars aria-label="Sin puntuaciones">☆☆☆☆☆</span></div>
+          <div class="reviews-summary__score"><span class="reviews-stars" data-review-summary-stars aria-label="Sin puntuaciones">☆☆☆☆☆</span><span data-review-average>—</span><span class="reviews-summary__scale">de 5</span></div>
           <p class="reviews-summary__count" data-review-total>Aún no hay opiniones</p>
           <div class="reviews-bars" data-review-bars></div>
           <button type="button" class="reviews-write-button" data-review-write>Dejar una opinión</button>
@@ -114,7 +114,8 @@ document.addEventListener('DOMContentLoaded', () => {
     bars.innerHTML = [5, 4, 3, 2, 1].map((star) => {
       const count = publishedReviews.filter((review) => Number(review.rating) === star).length;
       const width = total ? (count / total) * 100 : 0;
-      return `<div class="reviews-bar-row"><span>${star} <b>★</b></span><span class="reviews-bar"><i style="width:${width}%"></i></span><span>${count}</span></div>`;
+      const rowStars = `${'★'.repeat(star)}${'☆'.repeat(5 - star)}`;
+      return `<div class="reviews-bar-row"><span class="reviews-bar-row__stars" aria-label="${star} de 5 estrellas">${rowStars}</span><span class="reviews-bar"><i style="width:${width}%"></i></span><span class="reviews-bar-row__count">${count}</span></div>`;
     }).join('');
 
     const sortedReviews = [...reviews].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
