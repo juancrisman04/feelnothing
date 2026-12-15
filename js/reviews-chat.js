@@ -200,13 +200,16 @@ document.addEventListener('DOMContentLoaded', () => {
         ? scrollIntent + scrollDelta
         : scrollDelta;
 
-      // Filter small direction changes from touch inertia while reacting to
-      // both slow drags and large, coalesced deltas from fast or long scrolls.
-      const threshold = mobileViewport.matches ? 36 : 18;
-      if (scrollIntent >= threshold) {
+      // Use hysteresis: require a longer downward movement to hide the tab,
+      // then a deliberate upward movement to reveal it. This prevents touch
+      // jitter from repeatedly reversing the tab during one scroll gesture.
+      const isHidden = reviewTab.classList.contains('is-scroll-hidden');
+      const hideThreshold = mobileViewport.matches ? 104 : 56;
+      const showThreshold = mobileViewport.matches ? 72 : 40;
+      if (!isHidden && scrollIntent >= hideThreshold) {
         setReviewTabHidden(true);
         scrollIntent = 0;
-      } else if (scrollIntent <= -threshold) {
+      } else if (isHidden && scrollIntent <= -showThreshold) {
         setReviewTabHidden(false);
         scrollIntent = 0;
       }

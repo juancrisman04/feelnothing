@@ -37,9 +37,9 @@ body.menu-open .chat-panel { display: none !important; }
   opacity: 1;
   visibility: visible;
   will-change: transform, opacity;
-  transition: transform .68s cubic-bezier(.22,.68,0,1), opacity .46s ease, visibility 0s linear 0s;
+  transition: transform .82s cubic-bezier(.22,.68,0,1), opacity .68s ease, visibility 0s linear 0s;
 }
-.review-tab.is-scroll-hidden { transform: translate3d(calc(100% + 8px), -50%, 0); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .68s cubic-bezier(.22,.68,0,1), opacity .46s ease, visibility 0s linear .68s; }
+.review-tab.is-scroll-hidden { transform: translate3d(calc(100% + 8px), -50%, 0); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .82s cubic-bezier(.22,.68,0,1), opacity .68s ease, visibility 0s linear .82s; }
 .review-tab img { position: absolute; top: 50%; left: 50%; display: block; width: 145px; height: 145px; max-width: none; object-fit: contain; transform: translate(-50%, -50%) rotate(90deg); }
 
 /* Review modal */
