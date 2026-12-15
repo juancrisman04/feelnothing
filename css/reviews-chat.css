@@ -115,8 +115,8 @@ body.menu-open .chat-panel { display: none !important; }
 .review-rating__option input:focus-visible + span { border-radius: 3px; outline: 2px solid #77695d; outline-offset: 2px; }
 .review-form__comment textarea { min-height: 5.8rem; padding: .6rem .65rem; resize: vertical; }
 .review-form__error { min-height: .85rem; margin: 0; color: #9d3434; font-size: .7rem; }
-.reviews-submit { justify-self: start; min-width: 9rem; border-radius: 6px; background: #191918; color: #fff; }
-.reviews-submit:hover { background: #373532; }
+.reviews-submit { justify-self: start; min-width: 9rem; border-radius: 6px; }
+.reviews-submit:hover { background: #ded6cb; }
 .reviews-submit:disabled { opacity: .55; cursor: wait; }
 .review-form__privacy { margin: -.25rem 0 0; color: #807a73; font-size: .63rem; }
 
