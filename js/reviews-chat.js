@@ -74,14 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const reviewList = document.querySelector('[data-reviews-list]');
   const reviewError = document.querySelector('[data-review-error]');
   const reviewStatus = document.querySelector('[data-review-status]');
-  const demoReviews = [
-    { id: 'FN-DEMO-001', firstName: 'Camila', lastName: 'Ríos', rating: 5, comment: 'Me encantó la calidad de la remera y el calce. Llegó todo impecable, seguro vuelvo a comprar.', createdAt: '2026-12-12T15:30:00.000Z', isDemo: true },
-    { id: 'FN-DEMO-002', firstName: 'Tomás', lastName: 'Fernández', rating: 5, comment: 'El buzo es súper cómodo y la tela se siente buenísima. Me ayudaron con el talle por WhatsApp y me quedó perfecto.', createdAt: '2026-12-10T18:15:00.000Z', isDemo: true },
-    { id: 'FN-DEMO-003', firstName: 'Lucía', lastName: 'Benítez', rating: 4, comment: 'Muy buena atención y el pedido llegó en perfecto estado. La bermuda tiene un calce genial.', createdAt: '2026-12-08T13:00:00.000Z', isDemo: true },
-    { id: 'FN-DEMO-004', firstName: 'Diego', lastName: 'Aguirre', rating: 5, comment: 'La remera tiene un calce buenísimo y la tela es muy cómoda. Me gustó mucho cómo queda.', createdAt: '2026-12-06T16:20:00.000Z', isDemo: true },
-    { id: 'FN-DEMO-005', firstName: 'Sofía', lastName: 'Martínez', rating: 4, comment: 'Me encantó el diseño del buzo y la atención para elegir el talle fue muy buena.', createdAt: '2026-12-04T11:45:00.000Z', isDemo: true }
-  ];
-  let reviews = [...demoReviews];
+  let reviews = [];
   let previousFocus = null;
 
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -104,9 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const renderReviews = () => {
-    const publishedReviews = reviews.filter((review) => !review.isDemo);
-    const total = publishedReviews.length;
-    const average = total ? publishedReviews.reduce((sum, item) => sum + Number(item.rating), 0) / total : 0;
+    const total = reviews.length;
+    const average = total ? reviews.reduce((sum, item) => sum + Number(item.rating), 0) / total : 0;
     document.querySelector('[data-review-average]').textContent = total ? average.toFixed(2) : '—';
     const summaryStars = document.querySelector('[data-review-summary-stars]');
     summaryStars.innerHTML = renderRatingStars(average);
@@ -115,12 +107,10 @@ document.addEventListener('DOMContentLoaded', () => {
       ? 'Basado en 1 opinión'
       : total
         ? `Basado en ${total} opiniones`
-        : reviews.length
-          ? `${reviews.length} comentarios de muestra`
-          : 'Sé la primera persona en dejar una opinión';
+        : 'Sé la primera persona en dejar una opinión';
     const bars = document.querySelector('[data-review-bars]');
     bars.innerHTML = [5, 4, 3, 2, 1].map((star) => {
-      const count = publishedReviews.filter((review) => Number(review.rating) === star).length;
+      const count = reviews.filter((review) => Number(review.rating) === star).length;
       const width = total ? (count / total) * 100 : 0;
       const rowStars = renderRatingStars(star);
       return `<div class="reviews-bar-row"><span class="reviews-bar-row__stars" role="img" aria-label="${star} de 5 estrellas">${rowStars}</span><span class="reviews-bar"><i style="width:${width}%"></i></span><span class="reviews-bar-row__count">${count}</span></div>`;
@@ -131,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     reviewList.innerHTML = sortedReviews.length
       ? sortedReviews.map((review) => `
         <article class="review-card">
-          <div class="review-card__top"><strong>${escapeHtml(review.firstName)} ${escapeHtml(review.lastName)}</strong><span class="review-card__meta">${review.isDemo ? '<span class="review-demo-badge">Ejemplo</span>' : ''}<time>${dateLabel(review.createdAt)}</time></span></div>
+          <div class="review-card__top"><strong>${escapeHtml(review.firstName)} ${escapeHtml(review.lastName)}</strong><span class="review-card__meta"><time>${dateLabel(review.createdAt)}</time></span></div>
           <div class="review-card__stars" role="img" aria-label="${Number(review.rating)} de 5 estrellas">${renderRatingStars(Number(review.rating))}</div>
           <p>${escapeHtml(review.comment)}</p>
         </article>`).join('')
@@ -143,13 +133,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const response = await fetch('/api/reviews', { headers: { Accept: 'application/json' } });
       const payload = await response.json();
       if (!response.ok || !payload.ok) throw new Error(payload.error || 'No se pudieron cargar las opiniones.');
-      const publishedReviews = Array.isArray(payload.reviews) ? payload.reviews : [];
-      const reviewsById = new Map([...demoReviews, ...publishedReviews].map((review) => [review.id, review]));
-      reviews = [...reviewsById.values()];
-      reviewStatus.textContent = publishedReviews.some((review) => !review.isDemo) ? '' : 'Mostrando comentarios de ejemplo.';
+      reviews = Array.isArray(payload.reviews) ? payload.reviews : [];
+      reviewStatus.textContent = '';
     } catch (error) {
-      reviews = [...demoReviews];
-      reviewStatus.textContent = 'Mostrando comentarios de ejemplo.';
+      reviews = [];
+      reviewStatus.textContent = 'No pudimos cargar las opiniones ahora. Volvé a intentarlo en un momento.';
     }
     renderReviews();
   };
@@ -160,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
     reviewOverlay.classList.add('is-open');
     reviewDialog.setAttribute('aria-hidden', 'false');
     document.body.classList.add('reviews-open');
-    reviewStatus.textContent = 'Mostrando comentarios de ejemplo.';
+    reviewStatus.textContent = '';
     renderReviews();
     await loadReviews();
     document.querySelector('[data-review-write]').focus();

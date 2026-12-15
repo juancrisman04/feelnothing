@@ -90,7 +90,6 @@ body.menu-open .chat-panel { display: none !important; }
 .review-card { padding: .9rem; border: 1px solid #f0eeeb; border-radius: 10px; background: #fff; box-shadow: 0 4px 14px rgba(20,20,20,.045); }
 .review-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; }
 .review-card__meta { display: flex; flex: 0 0 auto; align-items: center; gap: .4rem; }
-.review-demo-badge { padding: .12rem .4rem; border: 1px solid #ded6cb; border-radius: 999px; background: #f7f3ec; color: #71685e; font-size: .55rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
 .review-card__top strong { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; font-size: .82rem; font-weight: 500; }
 .review-card__top time { color: #8b827b; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; font-size: .65rem; }
 .review-card__stars { margin-top: .35rem; font-size: 1rem; }
