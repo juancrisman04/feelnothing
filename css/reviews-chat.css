@@ -22,7 +22,7 @@ body.menu-open .chat-panel { display: none !important; }
   position: fixed;
   z-index: 90;
   top: 57%;
-  transform: translateY(-50%);
+  transform: translate3d(0, -50%, 0);
   right: 0;
   display: grid;
   place-items: center;
@@ -37,9 +37,9 @@ body.menu-open .chat-panel { display: none !important; }
   opacity: 1;
   visibility: visible;
   will-change: transform, opacity;
-  transition: transform .56s cubic-bezier(.22,.61,.36,1), opacity .48s ease, visibility 0s linear 0s;
+  transition: transform .36s cubic-bezier(.22,.68,0,1), opacity .26s ease, visibility 0s linear 0s;
 }
-.review-tab.is-scroll-hidden { transform: translate(110%, -50%); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .56s cubic-bezier(.22,.61,.36,1), opacity .48s ease, visibility 0s linear .56s; }
+.review-tab.is-scroll-hidden { transform: translate3d(calc(100% + 8px), -50%, 0); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .36s cubic-bezier(.22,.68,0,1), opacity .26s ease, visibility 0s linear .36s; }
 .review-tab img { position: absolute; top: 50%; left: 50%; display: block; width: 145px; height: 145px; max-width: none; object-fit: contain; transform: translate(-50%, -50%) rotate(90deg); }
 
 /* Review modal */
@@ -169,4 +169,5 @@ body.menu-open .chat-panel { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .review-overlay,.reviews-dialog,.chat-backdrop,.chat-panel,.chat-launcher,.review-tab { transition-duration: .01ms; }
+  .review-tab.is-scroll-hidden { transition-delay: 0s; }
 }

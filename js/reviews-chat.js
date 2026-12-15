@@ -175,39 +175,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
   reviewTab.addEventListener('click', openReviews);
   let previousScrollY = window.scrollY;
-  let scrollIntent = 0;
+  let scrollDirection = 0;
+  let scrollDistance = 0;
   let scrollFramePending = false;
   const mobileViewport = window.matchMedia('(max-width: 600px)');
+  const setReviewTabHidden = (hidden) => {
+    if (hidden && document.activeElement === reviewTab) hidden = false;
+    reviewTab.classList.toggle('is-scroll-hidden', hidden);
+    reviewTab.setAttribute('aria-hidden', String(hidden));
+    reviewTab.tabIndex = hidden ? -1 : 0;
+  };
+
   window.addEventListener('scroll', () => {
     if (scrollFramePending) return;
     scrollFramePending = true;
 
     window.requestAnimationFrame(() => {
-      const currentScrollY = window.scrollY;
+      const currentScrollY = Math.max(0, window.scrollY);
       const scrollDelta = currentScrollY - previousScrollY;
       previousScrollY = currentScrollY;
       scrollFramePending = false;
 
-      if (currentScrollY <= 48) {
-        scrollIntent = 0;
-        reviewTab.classList.remove('is-scroll-hidden');
+      if (currentScrollY <= 48 || reviewDialog.classList.contains('is-open') || document.body.classList.contains('menu-open')) {
+        scrollDirection = 0;
+        scrollDistance = 0;
+        setReviewTabHidden(false);
         return;
       }
 
-      if (!scrollDelta) return;
-      scrollIntent = Math.sign(scrollDelta) === Math.sign(scrollIntent)
-        ? scrollIntent + scrollDelta
-        : scrollDelta;
+      if (Math.abs(scrollDelta) < 1) return;
+      const nextDirection = Math.sign(scrollDelta);
+      if (nextDirection !== scrollDirection) {
+        scrollDirection = nextDirection;
+        scrollDistance = 0;
+      }
+      scrollDistance += Math.abs(scrollDelta);
 
-      const hideThreshold = mobileViewport.matches ? 64 : 14;
-      const showThreshold = mobileViewport.matches ? 44 : 14;
+      const threshold = mobileViewport.matches
+        ? (scrollDirection > 0 ? 56 : 20)
+        : 14;
 
-      if (scrollIntent >= hideThreshold) {
-        reviewTab.classList.add('is-scroll-hidden');
-        scrollIntent = 0;
-      } else if (scrollIntent <= -showThreshold) {
-        reviewTab.classList.remove('is-scroll-hidden');
-        scrollIntent = 0;
+      if (scrollDistance >= threshold) {
+        setReviewTabHidden(scrollDirection > 0);
+        scrollDistance = 0;
       }
     });
   }, { passive: true });
