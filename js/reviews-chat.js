@@ -6,9 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     </button>
     <div class="review-overlay" data-review-overlay></div>
     <section class="reviews-dialog" data-reviews-dialog role="dialog" aria-modal="true" aria-label="Opiniones" aria-hidden="true">
-      <header class="reviews-dialog__header">
-        <button type="button" class="reviews-dialog__close" data-review-close aria-label="Cerrar opiniones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m19 5-14 14M5 5l14 14"></path></svg></button>
-      </header>
       <div class="reviews-dialog__scroll">
         <section class="reviews-summary" aria-label="Resumen de opiniones">
           <p class="reviews-summary__title">La experiencia Feel Nothing</p>
@@ -215,7 +212,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { passive: true });
 
-  document.querySelectorAll('[data-review-close]').forEach((button) => button.addEventListener('click', closeReviews));
   reviewOverlay.addEventListener('click', closeReviews);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && reviewDialog.classList.contains('is-open')) closeReviews();
