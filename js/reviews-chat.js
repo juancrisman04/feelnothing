@@ -178,6 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let scrollDirection = 0;
   let scrollDistance = 0;
   let scrollFramePending = false;
+  let scrollIdleTimer = 0;
   const mobileViewport = window.matchMedia('(max-width: 600px)');
   const setReviewTabHidden = (hidden) => {
     if (hidden && document.activeElement === reviewTab) hidden = false;
@@ -187,6 +188,14 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.addEventListener('scroll', () => {
+    window.clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = window.setTimeout(() => {
+      scrollIdleTimer = 0;
+      scrollDirection = 0;
+      scrollDistance = 0;
+      setReviewTabHidden(false);
+    }, mobileViewport.matches ? 950 : 700);
+
     if (scrollFramePending) return;
     scrollFramePending = true;
 
@@ -197,6 +206,8 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollFramePending = false;
 
       if (currentScrollY <= 48 || reviewDialog.classList.contains('is-open') || document.body.classList.contains('menu-open')) {
+        window.clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = 0;
         scrollDirection = 0;
         scrollDistance = 0;
         setReviewTabHidden(false);
