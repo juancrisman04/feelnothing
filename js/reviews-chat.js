@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollDistance += Math.abs(scrollDelta);
 
       const threshold = mobileViewport.matches
-        ? (scrollDirection > 0 ? 56 : 20)
+        ? (scrollDirection > 0 ? 120 : 32)
         : 14;
 
       if (scrollDistance >= threshold) {
