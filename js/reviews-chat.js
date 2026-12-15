@@ -5,12 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <img src="img/feel-nothing-reviews-cropped.png" alt="Reviews · Feel Nothing">
     </button>
     <div class="review-overlay" data-review-overlay></div>
-    <section class="reviews-dialog" data-reviews-dialog role="dialog" aria-modal="true" aria-labelledby="reviews-title" aria-hidden="true">
+    <section class="reviews-dialog" data-reviews-dialog role="dialog" aria-modal="true" aria-label="Opiniones" aria-hidden="true">
       <header class="reviews-dialog__header">
-        <div>
-          <p class="reviews-dialog__eyebrow">FEEL NOTHING COMMUNITY</p>
-          <h2 id="reviews-title">Opiniones de la comunidad</h2>
-        </div>
         <button type="button" class="reviews-dialog__close" data-review-close aria-label="Cerrar opiniones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m19 5-14 14M5 5l14 14"></path></svg></button>
       </header>
       <div class="reviews-dialog__scroll">
