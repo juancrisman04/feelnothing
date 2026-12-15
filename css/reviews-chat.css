@@ -73,13 +73,16 @@ body.menu-open .chat-panel { display: none !important; }
 .reviews-summary { padding: .25rem .1rem .75rem; text-align: center; }
 .reviews-summary__title { margin: 0 0 .45rem; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; font-size: 1rem; font-weight: 600; text-transform: uppercase; }
 .reviews-summary__score { display: flex; align-items: baseline; justify-content: center; gap: .35rem; font-family: Georgia, 'Times New Roman', serif; font-size: .95rem; }
-.reviews-stars,.review-card__stars { color: var(--widget-star); letter-spacing: .03em; white-space: nowrap; }
-.reviews-summary__score .reviews-stars { font-size: 1.5rem; font-weight: 700; line-height: 1; -webkit-text-stroke: .25px currentColor; }
+.reviews-stars,.review-card__stars { display: inline-flex; align-items: center; gap: .06rem; color: var(--widget-star); white-space: nowrap; }
+.review-star-icon { display: block; flex: 0 0 auto; width: .82rem; height: .82rem; overflow: visible; }
+.reviews-summary__score .reviews-stars .review-star-icon { width: 1.12rem; height: 1.12rem; }
+.review-card__stars .review-star-icon { width: .82rem; height: .82rem; }
 .reviews-summary__scale { font-size: .82rem; }
 .reviews-summary__count { margin: .22rem 0 .7rem; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; font-size: .77rem; }
 .reviews-bars { display: grid; gap: .42rem; width: min(100%, 280px); margin: .65rem auto .85rem; }
 .reviews-bar-row { display: grid; grid-template-columns: 5.25rem minmax(0,1fr) 1.8rem; align-items: center; gap: .4rem; color: #52473e; font-family: Georgia, 'Times New Roman', serif; font-size: .72rem; }
-.reviews-bar-row__stars { overflow: hidden; color: var(--widget-star); font-size: .9rem; font-weight: 700; letter-spacing: 0; line-height: 1; white-space: nowrap; -webkit-text-stroke: .15px currentColor; }
+.reviews-bar-row__stars { display: inline-flex; align-items: center; gap: .02rem; width: 5.25rem; color: var(--widget-star); white-space: nowrap; }
+.reviews-bar-row__stars .review-star-icon { width: .95rem; height: .95rem; }
 .reviews-bar-row__count { color: #76675e; text-align: right; }
 .reviews-bar { height: .66rem; overflow: hidden; border-radius: 999px; background: #efefee; }
 .reviews-bar i { display: block; height: 100%; border-radius: inherit; background: #76675e; }

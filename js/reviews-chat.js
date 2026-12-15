@@ -94,15 +94,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('es-AR', { day: '2-digit', month: '2-digit', year: '2-digit' }).format(date);
   };
-  const starsLabel = (rating) => '★'.repeat(rating) + '☆'.repeat(5 - rating);
+  const reviewStarPath = 'M12 2.25 14.98 8.3 21.65 9.27 16.82 13.98 17.96 20.63 12 17.49 6.04 20.63 7.18 13.98 2.35 9.27 9.02 8.3 12 2.25Z';
+  const renderRatingStars = (rating) => {
+    const normalizedRating = Math.max(0, Math.min(5, Number(rating) || 0));
+    return Array.from({ length: 5 }, (_, index) => {
+      const fill = Math.max(0, Math.min(1, normalizedRating - index));
+      const fillPath = fill > 0
+        ? `<path d="${reviewStarPath}" fill="currentColor" style="clip-path:inset(0 ${((1 - fill) * 100).toFixed(2)}% 0 0)"></path>`
+        : '';
+      return `<svg class="review-star-icon" viewBox="0 0 24 24" aria-hidden="true">${fillPath}<path d="${reviewStarPath}" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"></path></svg>`;
+    }).join('');
+  };
 
   const renderReviews = () => {
     const publishedReviews = reviews.filter((review) => !review.isDemo);
     const total = publishedReviews.length;
     const average = total ? publishedReviews.reduce((sum, item) => sum + Number(item.rating), 0) / total : 0;
     document.querySelector('[data-review-average]').textContent = total ? average.toFixed(2) : '—';
-    document.querySelector('[data-review-summary-stars]').textContent = total ? `${'★'.repeat(Math.round(average))}${'☆'.repeat(5 - Math.round(average))}` : '☆☆☆☆☆';
-    document.querySelector('[data-review-summary-stars]').setAttribute('aria-label', total ? `${average.toFixed(2)} de 5 estrellas` : 'Sin puntuaciones todavía');
+    const summaryStars = document.querySelector('[data-review-summary-stars]');
+    summaryStars.innerHTML = renderRatingStars(average);
+    summaryStars.setAttribute('aria-label', total ? `${average.toFixed(2)} de 5 estrellas` : 'Sin puntuaciones todavía');
     document.querySelector('[data-review-total]').textContent = total === 1
       ? 'Basado en 1 opinión'
       : total
@@ -114,8 +125,8 @@ document.addEventListener('DOMContentLoaded', () => {
     bars.innerHTML = [5, 4, 3, 2, 1].map((star) => {
       const count = publishedReviews.filter((review) => Number(review.rating) === star).length;
       const width = total ? (count / total) * 100 : 0;
-      const rowStars = `${'★'.repeat(star)}${'☆'.repeat(5 - star)}`;
-      return `<div class="reviews-bar-row"><span class="reviews-bar-row__stars" aria-label="${star} de 5 estrellas">${rowStars}</span><span class="reviews-bar"><i style="width:${width}%"></i></span><span class="reviews-bar-row__count">${count}</span></div>`;
+      const rowStars = renderRatingStars(star);
+      return `<div class="reviews-bar-row"><span class="reviews-bar-row__stars" role="img" aria-label="${star} de 5 estrellas">${rowStars}</span><span class="reviews-bar"><i style="width:${width}%"></i></span><span class="reviews-bar-row__count">${count}</span></div>`;
     }).join('');
 
     const sortedReviews = [...reviews].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -124,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ? sortedReviews.map((review) => `
         <article class="review-card">
           <div class="review-card__top"><strong>${escapeHtml(review.firstName)} ${escapeHtml(review.lastName)}</strong><span class="review-card__meta">${review.isDemo ? '<span class="review-demo-badge">Ejemplo</span>' : ''}<time>${dateLabel(review.createdAt)}</time></span></div>
-          <div class="review-card__stars" aria-label="${Number(review.rating)} de 5 estrellas">${starsLabel(Number(review.rating))}</div>
+          <div class="review-card__stars" role="img" aria-label="${Number(review.rating)} de 5 estrellas">${renderRatingStars(Number(review.rating))}</div>
           <p>${escapeHtml(review.comment)}</p>
         </article>`).join('')
       : '<p class="reviews-empty">Todavía no hay opiniones publicadas. Si compraste en Feel Nothing, contanos cómo fue tu experiencia.</p>';
