@@ -163,27 +163,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   reviewTab.addEventListener('click', openReviews);
   let previousScrollY = window.scrollY;
-  let scrollDirection = 0;
-  let scrollDistance = 0;
+  let scrollIntent = 0;
   let scrollFramePending = false;
-  let scrollIdleTimer = 0;
   const mobileViewport = window.matchMedia('(max-width: 600px)');
   const setReviewTabHidden = (hidden) => {
     if (hidden && document.activeElement === reviewTab) hidden = false;
+    if (reviewTab.classList.contains('is-scroll-hidden') === hidden) return;
     reviewTab.classList.toggle('is-scroll-hidden', hidden);
     reviewTab.setAttribute('aria-hidden', String(hidden));
     reviewTab.tabIndex = hidden ? -1 : 0;
   };
 
   window.addEventListener('scroll', () => {
-    window.clearTimeout(scrollIdleTimer);
-    scrollIdleTimer = window.setTimeout(() => {
-      scrollIdleTimer = 0;
-      scrollDirection = 0;
-      scrollDistance = 0;
-      setReviewTabHidden(false);
-    }, mobileViewport.matches ? 950 : 700);
-
     if (scrollFramePending) return;
     scrollFramePending = true;
 
@@ -193,30 +184,31 @@ document.addEventListener('DOMContentLoaded', () => {
       previousScrollY = currentScrollY;
       scrollFramePending = false;
 
-      if (currentScrollY <= 48 || reviewDialog.classList.contains('is-open') || document.body.classList.contains('menu-open')) {
-        window.clearTimeout(scrollIdleTimer);
-        scrollIdleTimer = 0;
-        scrollDirection = 0;
-        scrollDistance = 0;
+      if (
+        currentScrollY <= 48 ||
+        reviewDialog.classList.contains('is-open') ||
+        document.body.classList.contains('menu-open') ||
+        document.body.classList.contains('cart-open')
+      ) {
+        scrollIntent = 0;
         setReviewTabHidden(false);
         return;
       }
 
-      if (Math.abs(scrollDelta) < 1) return;
-      const nextDirection = Math.sign(scrollDelta);
-      if (nextDirection !== scrollDirection) {
-        scrollDirection = nextDirection;
-        scrollDistance = 0;
-      }
-      scrollDistance += Math.abs(scrollDelta);
+      if (scrollDelta === 0) return;
+      scrollIntent = Math.sign(scrollIntent) === Math.sign(scrollDelta)
+        ? scrollIntent + scrollDelta
+        : scrollDelta;
 
-      const threshold = mobileViewport.matches
-        ? (scrollDirection > 0 ? 120 : 32)
-        : 14;
-
-      if (scrollDistance >= threshold) {
-        setReviewTabHidden(scrollDirection > 0);
-        scrollDistance = 0;
+      // Filter small direction changes from touch inertia while reacting to
+      // both slow drags and large, coalesced deltas from fast or long scrolls.
+      const threshold = mobileViewport.matches ? 36 : 18;
+      if (scrollIntent >= threshold) {
+        setReviewTabHidden(true);
+        scrollIntent = 0;
+      } else if (scrollIntent <= -threshold) {
+        setReviewTabHidden(false);
+        scrollIntent = 0;
       }
     });
   }, { passive: true });
