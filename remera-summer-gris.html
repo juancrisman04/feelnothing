@@ -7,10 +7,12 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/header-hero.css">
   <link rel="stylesheet" href="css/reviews-chat.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <script defer src="js/mobile-menu.js"></script>
+  <script defer src="js/footer-accordion.js"></script>
+  <script defer src="js/product-detail.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/reviews-chat.js"></script>
 </head>
 <body class="product-detail-body remera-detail-page antialiased">
   <!-- HEADER -->
@@ -96,12 +98,12 @@
       <div class="product-detail-gallery" data-product-gallery>
         <div class="product-detail-gallery-shell">
           <div class="product-detail-thumbs">
-          <button type="button" class="product-detail-thumb is-active" data-product-thumb data-image="imgremeras/remera-summer-gris-1.png" data-alt="REMERA SUMMER Gris frente"><img src="imgremeras/remera-summer-gris-1.png" alt="REMERA SUMMER Gris frente" loading="lazy" decoding="async"></button>
-          <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgremeras/remera-summer-gris-2.png" data-alt="REMERA SUMMER Gris espalda"><img src="imgremeras/remera-summer-gris-2.png" alt="REMERA SUMMER Gris espalda" loading="lazy" decoding="async"></button>
+          <button type="button" class="product-detail-thumb is-active" data-product-thumb data-image="imgremeras/remera-summer-gris-1.webp" data-alt="REMERA SUMMER Gris frente"><img src="imgremeras/remera-summer-gris-1.webp" alt="REMERA SUMMER Gris frente" loading="lazy" decoding="async" srcset="imgremeras/remera-summer-gris-1-240.webp 240w, imgremeras/remera-summer-gris-1-640.webp 640w, imgremeras/remera-summer-gris-1.webp 873w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw"></button>
+          <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgremeras/remera-summer-gris-2.webp" data-alt="REMERA SUMMER Gris espalda"><img src="imgremeras/remera-summer-gris-2.webp" alt="REMERA SUMMER Gris espalda" loading="lazy" decoding="async" srcset="imgremeras/remera-summer-gris-2-240.webp 240w, imgremeras/remera-summer-gris-2-640.webp 640w, imgremeras/remera-summer-gris-2.webp 922w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw"></button>
           </div>
           <div class="product-detail-stage" data-product-stage>
-          <img src="imgremeras/remera-summer-gris-1.png" alt="REMERA SUMMER Gris frente" data-product-main loading="lazy" decoding="async">
-          <img src="imgremeras/remera-summer-gris-2.png" alt="REMERA SUMMER Gris espalda" loading="lazy" decoding="async">
+          <img src="imgremeras/remera-summer-gris-1.webp" alt="REMERA SUMMER Gris frente" data-product-main loading="eager" decoding="async" srcset="imgremeras/remera-summer-gris-1-240.webp 240w, imgremeras/remera-summer-gris-1-640.webp 640w, imgremeras/remera-summer-gris-1.webp 873w" sizes="(max-width: 767px) 100vw, 55vw" fetchpriority="high">
+          <img src="imgremeras/remera-summer-gris-2.webp" alt="REMERA SUMMER Gris espalda" loading="lazy" decoding="async" srcset="imgremeras/remera-summer-gris-2-240.webp 240w, imgremeras/remera-summer-gris-2-640.webp 640w, imgremeras/remera-summer-gris-2.webp 922w" sizes="(max-width: 767px) 100vw, 55vw">
           </div>
         </div>
       </div>
@@ -112,8 +114,8 @@
         <div class="product-detail-block">
           <div class="product-detail-label-row"><span class="product-detail-label">Color</span></div>
           <div class="product-detail-color-list">
-            <a href="remera-summer-beige.html" class="product-detail-color-option" aria-label="Color beige" title="Beige"><img src="imgremeras/remera-summer-beige-1.png" alt="REMERA SUMMER Beige" loading="lazy" decoding="async"></a>
-            <a href="remera-summer-gris.html" class="product-detail-color-option is-active" aria-label="Color gris" title="Gris" aria-current="page"><img src="imgremeras/remera-summer-gris-1.png" alt="REMERA SUMMER Gris" loading="lazy" decoding="async"></a>
+            <a href="remera-summer-beige.html" class="product-detail-color-option" aria-label="Color beige" title="Beige"><img src="imgremeras/remera-summer-beige-1.webp" alt="REMERA SUMMER Beige" loading="lazy" decoding="async" srcset="imgremeras/remera-summer-beige-1-240.webp 240w, imgremeras/remera-summer-beige-1-640.webp 640w, imgremeras/remera-summer-beige-1.webp 943w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw"></a>
+            <a href="remera-summer-gris.html" class="product-detail-color-option is-active" aria-label="Color gris" title="Gris" aria-current="page"><img src="imgremeras/remera-summer-gris-1.webp" alt="REMERA SUMMER Gris" loading="lazy" decoding="async" srcset="imgremeras/remera-summer-gris-1-240.webp 240w, imgremeras/remera-summer-gris-1-640.webp 640w, imgremeras/remera-summer-gris-1.webp 873w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw"></a>
           </div>
         </div>
         <div class="product-detail-block">
@@ -166,10 +168,5 @@
       <div class="brand-footer__wordmark" aria-hidden="true">FEELNOTHING</div>
     </div>
   </footer>
-  <script src="js/mobile-menu.js"></script>
-  <script src="js/footer-accordion.js"></script>
-  <script src="js/product-detail.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/reviews-chat.js"></script>
 </body>
 </html>

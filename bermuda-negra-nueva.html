@@ -7,10 +7,12 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/header-hero.css">
   <link rel="stylesheet" href="css/reviews-chat.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <script defer src="js/mobile-menu.js"></script>
+  <script defer src="js/footer-accordion.js"></script>
+  <script defer src="js/product-detail.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/reviews-chat.js"></script>
 </head>
 <body class="product-detail-body antialiased">
   <!-- HEADER -->
@@ -96,12 +98,12 @@
       <div class="product-detail-gallery" data-product-gallery>
         <div class="product-detail-gallery-shell">
           <div class="product-detail-thumbs">
-            <button type="button" class="product-detail-thumb is-active" data-product-thumb data-image="imgpantalones/bermuda negra nueva 1.png" data-alt="BERMUDA NEGRA frente"><img src="imgpantalones/bermuda negra nueva 1.png" alt="BERMUDA NEGRA frente" loading="lazy" decoding="async"></button>
-            <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgpantalones/bermuda negra nueva 2.png" data-alt="BERMUDA NEGRA dorso"><img src="imgpantalones/bermuda negra nueva 2.png" alt="BERMUDA NEGRA dorso" loading="lazy" decoding="async"></button>
+            <button type="button" class="product-detail-thumb is-active" data-product-thumb data-image="imgpantalones/bermuda negra nueva 1.webp" data-alt="BERMUDA NEGRA frente"><img src="imgpantalones/bermuda negra nueva 1.webp" alt="BERMUDA NEGRA frente" loading="lazy" decoding="async" srcset="imgpantalones/bermuda%20negra%20nueva%201-240.webp 240w, imgpantalones/bermuda%20negra%20nueva%201-640.webp 640w, imgpantalones/bermuda%20negra%20nueva%201.webp 900w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw"></button>
+            <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgpantalones/bermuda negra nueva 2.webp" data-alt="BERMUDA NEGRA dorso"><img src="imgpantalones/bermuda negra nueva 2.webp" alt="BERMUDA NEGRA dorso" loading="lazy" decoding="async" srcset="imgpantalones/bermuda%20negra%20nueva%202-240.webp 240w, imgpantalones/bermuda%20negra%20nueva%202-640.webp 640w, imgpantalones/bermuda%20negra%20nueva%202.webp 1240w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw"></button>
           </div>
           <div class="product-detail-stage" data-product-stage>
-            <img src="imgpantalones/bermuda negra nueva 1.png" alt="BERMUDA NEGRA frente" data-product-main loading="lazy" decoding="async">
-            <img src="imgpantalones/bermuda negra nueva 2.png" alt="BERMUDA NEGRA dorso" loading="lazy" decoding="async">
+            <img src="imgpantalones/bermuda negra nueva 1.webp" alt="BERMUDA NEGRA frente" data-product-main loading="eager" decoding="async" srcset="imgpantalones/bermuda%20negra%20nueva%201-240.webp 240w, imgpantalones/bermuda%20negra%20nueva%201-640.webp 640w, imgpantalones/bermuda%20negra%20nueva%201.webp 900w" sizes="(max-width: 767px) 100vw, 55vw" fetchpriority="high">
+            <img src="imgpantalones/bermuda negra nueva 2.webp" alt="BERMUDA NEGRA dorso" loading="lazy" decoding="async" srcset="imgpantalones/bermuda%20negra%20nueva%202-240.webp 240w, imgpantalones/bermuda%20negra%20nueva%202-640.webp 640w, imgpantalones/bermuda%20negra%20nueva%202.webp 1240w" sizes="(max-width: 767px) 100vw, 55vw">
           </div>
         </div>
       </div>
@@ -159,10 +161,5 @@
       <div class="brand-footer__wordmark" aria-hidden="true">FEELNOTHING</div>
     </div>
   </footer>
-  <script src="js/mobile-menu.js"></script>
-  <script src="js/footer-accordion.js"></script>
-  <script src="js/product-detail.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/reviews-chat.js"></script>
 </body>
 </html>

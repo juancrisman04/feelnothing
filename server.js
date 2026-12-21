@@ -40,13 +40,14 @@ const DATA_DIR = path.join(__dirname, 'data');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 const REVIEWS_FILE = path.join(DATA_DIR, 'reviews.json');
 const gzip = promisify(zlib.gzip);
+const compressedAssets = new Map();
 const compressibleTypes = new Set([
   'text/html; charset=utf-8',
   'text/css; charset=utf-8',
   'text/javascript; charset=utf-8',
   'image/svg+xml'
 ]);
-const publicExtensions = new Set(['.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.mov', '.mp4']);
+const publicExtensions = new Set(['.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.mov', '.mp4', '.woff2']);
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -59,6 +60,7 @@ const mimeTypes = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
   '.mov': 'video/quicktime',
   '.mp4': 'video/mp4'
 };
@@ -437,7 +439,12 @@ const serveStatic = async (req, res) => {
   }
 
   try {
-    const [file, stats] = await Promise.all([fs.readFile(filePath), fs.stat(filePath)]);
+    const stats = await fs.stat(filePath);
+    if (!stats.isFile()) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
     const etag = `W/"${stats.size.toString(16)}-${stats.mtimeMs.toString(16)}"`;
     const contentType = mimeTypes[extension] || 'application/octet-stream';
 
@@ -455,7 +462,29 @@ const serveStatic = async (req, res) => {
       ETag: etag,
       'Last-Modified': stats.mtime.toUTCString()
     };
-    let responseBody = file;
+    const isVideo = extension === '.mp4' || extension === '.mov';
+    if (isVideo) {
+      headers['Accept-Ranges'] = 'bytes';
+      const range = req.headers.range;
+      const ifRange = req.headers['if-range'];
+      if (range && (!ifRange || ifRange === etag || ifRange === headers['Last-Modified'])) {
+        const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+        const suffix = match && !match[1] ? Number(match[2]) : 0;
+        const start = match && match[1] ? Number(match[1]) : Math.max(0, stats.size - suffix);
+        const end = match && match[1] && match[2] ? Math.min(Number(match[2]), stats.size - 1) : stats.size - 1;
+        if (!match || (!match[1] && !suffix) || start > end || start >= stats.size) {
+          res.writeHead(416, { 'Content-Range': 'bytes */' + stats.size });
+          res.end();
+          return;
+        }
+        headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + stats.size;
+        headers['Content-Length'] = end - start + 1;
+        res.writeHead(206, headers);
+        if (req.method === 'HEAD') res.end();
+        else fsSync.createReadStream(filePath, { start, end }).on('error', () => res.destroy()).pipe(res);
+        return;
+      }
+    }
 
     if (compressibleTypes.has(contentType)) headers.Vary = 'Accept-Encoding';
     const acceptsGzip = (req.headers['accept-encoding'] || '').split(',').some((encoding) => {
@@ -464,14 +493,25 @@ const serveStatic = async (req, res) => {
       return name === 'gzip' && (!quality || Number(quality.trim().slice(2)) > 0);
     });
 
-    if (compressibleTypes.has(contentType) && file.length >= 1024 && acceptsGzip) {
-      responseBody = await gzip(file);
+    if (compressibleTypes.has(contentType) && stats.size >= 1024 && acceptsGzip) {
+      const cached = compressedAssets.get(filePath);
+      let responseBody = cached && cached.mtime === stats.mtimeMs && cached.size === stats.size ? cached.body : null;
+      if (!responseBody) {
+        responseBody = await gzip(await fs.readFile(filePath));
+        if (compressedAssets.size >= 64) compressedAssets.delete(compressedAssets.keys().next().value);
+        compressedAssets.set(filePath, { mtime: stats.mtimeMs, size: stats.size, body: responseBody });
+      }
       headers['Content-Encoding'] = 'gzip';
+      headers['Content-Length'] = responseBody.length;
+      res.writeHead(200, headers);
+      res.end(req.method === 'HEAD' ? undefined : responseBody);
+      return;
     }
 
-    headers['Content-Length'] = responseBody.length;
+    headers['Content-Length'] = stats.size;
     res.writeHead(200, headers);
-    res.end(req.method === 'HEAD' ? undefined : responseBody);
+    if (req.method === 'HEAD') res.end();
+    else fsSync.createReadStream(filePath).on('error', () => res.destroy()).pipe(res);
   } catch (error) {
     if (error.code === 'ENOENT' || error.code === 'ENOTDIR') {
       res.writeHead(404);

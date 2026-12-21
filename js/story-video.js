@@ -1,40 +1,48 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const videos = Array.from(document.querySelectorAll('video[data-video-src]'));
+  const videos = document.querySelectorAll('video[data-video-src]');
   if (!videos.length) return;
 
+  const manualPlayback = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    || navigator.connection?.saveData;
   const loadVideo = (video) => {
-    if (!video.dataset.videoSrc || video.src) return;
-
-    video.src = video.dataset.videoSrc;
-    video.removeAttribute('data-video-src');
+    if (video.hasAttribute('src')) return;
+    const useMobile = window.matchMedia('(max-width: 700px)').matches || navigator.connection?.saveData;
+    if (video.dataset.videoPoster) video.poster = video.dataset.videoPoster;
+    video.muted = true;
+    video.controls = Boolean(manualPlayback);
+    video.preload = manualPlayback ? 'none' : 'metadata';
+    video.src = (useMobile && video.dataset.videoSrcMobile) || video.dataset.videoSrc;
     video.load();
-    video.play?.().catch(() => {});
+  };
+  const updatePlayback = (video, visible) => {
+    if (visible) {
+      loadVideo(video);
+      if (!manualPlayback) video.play().catch((error) => {
+        if (error.name === 'NotAllowedError') video.controls = true;
+      });
+    } else if (!manualPlayback) {
+      video.pause();
+    }
   };
 
-  const warmUpVideos = () => videos.forEach(loadVideo);
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          loadVideo(entry.target);
-          observer.unobserve(entry.target);
-        });
-      },
-      { rootMargin: '1200px 0px' }
-    );
-
-    videos.forEach((video) => observer.observe(video));
-  } else {
-    warmUpVideos();
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach((video) => updatePlayback(video, true));
+    return;
   }
 
-  window.addEventListener(
-    'load',
-    () => {
-      window.setTimeout(warmUpVideos, 1200);
-    },
-    { once: true }
-  );
+  // Prepare the video near the viewport, and only play while it is visible.
+  const preloadObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      loadVideo(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '300px 0px' });
+  const playbackObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => updatePlayback(entry.target, entry.isIntersecting));
+  }, { threshold: 0.1 });
+  videos.forEach((video) => {
+    preloadObserver.observe(video);
+    playbackObserver.observe(video);
+  });
 });

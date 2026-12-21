@@ -152,6 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const openCart = () => {
     if (!cartDrawer || !cartBackdrop || !cartToggle) return;
 
+    renderCart();
     cartDrawer.classList.add('is-open');
     cartBackdrop.classList.add('is-open');
     document.body.classList.add('cart-open');
@@ -259,23 +260,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const cartUrls = new Set(cart.map((item) => {
       try { return new URL(item.url || '', window.location.href).pathname; } catch { return ''; }
     }));
-    const fromPage = Array.from(document.querySelectorAll('.catalog-card'))
-      .filter((card) => !cartRecommendations?.contains(card))
-      .map((card) => {
-        const image = card.querySelector('[data-product-main]');
-        const title = card.querySelector('h3')?.textContent?.trim();
-        const priceText = card.querySelector('.catalog-card__body p')?.textContent?.trim();
-        const url = card.getAttribute('href') || '';
-        const photo = Array.from(card.querySelectorAll('img')).find((img) => isPhotoOne(img.getAttribute('src')));
-        return { title, priceText, url, image: normalizeCartImage(photo?.getAttribute('src') || image?.dataset.imgLifestyle || image?.dataset.imgProduct || image?.getAttribute('src') || '') };
-      })
-      .filter((item) => item.title && item.priceText && item.image && !cartUrls.has(new URL(item.url, window.location.href).pathname));
+    const fromPage = [];
+    for (const card of document.querySelectorAll('.catalog-card')) {
+      if (cartRecommendations?.contains(card)) continue;
+      const image = card.querySelector('[data-product-main]');
+      const title = card.querySelector('h3')?.textContent?.trim();
+      const priceText = card.querySelector('.catalog-card__body p')?.textContent?.trim();
+      const url = card.getAttribute('href') || '';
+      const photo = Array.from(card.querySelectorAll('img')).find((img) => isPhotoOne(img.getAttribute('src')));
+      const imageSrc = normalizeCartImage(photo?.getAttribute('src') || image?.dataset.imgLifestyle || image?.dataset.imgProduct || image?.getAttribute('src') || '');
+      if (!title || !priceText || !imageSrc || cartUrls.has(new URL(url, window.location.href).pathname)) continue;
+      fromPage.push({ title, priceText, url, image: imageSrc });
+      if (fromPage.length === 4) break;
+    }
 
     const fallback = [
-      { title: 'REMERA YOUR FEEL', priceText: '$30.000', url: 'remera-your-fn-beige.html', image: 'imgremeras/beige-1.png' },
-      { title: 'PANT AZUL', priceText: '$52.000', url: 'pantalon-baggy-azul.html', image: 'imgpantalones/jean azul 1.png' },
-      { title: 'BUZO UNRULY SCENE', priceText: '$48.500', url: 'buzo-unruly-scene.html', image: 'imgbuzos/buzo negro 1.png' },
-      { title: 'POLO VERDE', priceText: '$46.000', url: 'polo-verde.html', image: 'imgbuzos/polo verde 1.png' }
+      { title: 'REMERA YOUR FEEL', priceText: '$30.000', url: 'remera-your-fn-beige.html', image: 'imgremeras/beige-1.webp' },
+      { title: 'PANT AZUL', priceText: '$52.000', url: 'pantalon-baggy-azul.html', image: 'imgpantalones/jean azul 1.webp' },
+      { title: 'BUZO UNRULY SCENE', priceText: '$48.500', url: 'buzo-unruly-scene.html', image: 'imgbuzos/buzo negro 1.webp' },
+      { title: 'POLO VERDE', priceText: '$46.000', url: 'polo-verde.html', image: 'imgbuzos/polo verde 1.webp' }
     ].filter((item) => !cartUrls.has(new URL(item.url, window.location.href).pathname));
 
     return [...fromPage, ...fallback].filter((item, index, all) => all.findIndex((candidate) => candidate.url === item.url) === index).slice(0, 4);
@@ -298,15 +301,18 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>` : '';
   };
 
-  const renderCart = () => {
-    const cart = readCart();
+  const renderCartBadge = (cart) => {
     const itemCount = getCartCount(cart);
-    const subtotal = getSubtotal(cart);
-
     badgeNodes.forEach((badge) => {
       badge.textContent = String(itemCount);
       badge.classList.toggle('is-empty', itemCount === 0);
     });
+  };
+
+  const renderCart = () => {
+    const cart = readCart();
+    const subtotal = getSubtotal(cart);
+    renderCartBadge(cart);
 
     if (!cartBody || !cartSubtotal || !cartCheckout || !cartHint) return;
 
@@ -405,7 +411,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     writeCart(cart);
-    renderCart();
     openCart();
   };
 
@@ -462,5 +467,5 @@ document.addEventListener('DOMContentLoaded', () => {
     if (readCart().length) window.location.href = 'checkout.html?from=cart';
   });
 
-  renderCart();
+  renderCartBadge(readCart());
 });

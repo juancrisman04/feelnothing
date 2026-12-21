@@ -7,16 +7,23 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/header-hero.css">
   <link rel="stylesheet" href="css/reviews-chat.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <script>
-    if (sessionStorage.getItem('brand-loader-shown')) {
-      document.documentElement.classList.add('brand-loader-off');
-    }
+    try {
+      if (sessionStorage.getItem('brand-loader-shown')) document.documentElement.classList.add('brand-loader-off');
+    } catch {}
+    window.setTimeout(() => document.documentElement.classList.add('brand-loader-off'), 1200);
   </script>
-  </head>
+  <noscript><style>html .brand-loader { display: none !important; } body.is-loading { overflow: visible; }</style></noscript>
+    <script defer src="js/page-loader.js"></script>
+  <script defer src="js/mobile-menu.js"></script>
+  <script defer src="js/footer-accordion.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/quick-add.js"></script>
+  <script defer src="js/catalog-view.js"></script>
+  <script defer src="js/story-video.js"></script>
+  <script defer src="js/reviews-chat.js"></script>
+</head>
 <body class="is-loading light-theme antialiased selection:bg-red-600 selection:text-white">
 
   <div class="brand-loader" aria-label="Cargando FEEL NOTHING" role="status">
@@ -113,9 +120,9 @@
     <!-- FOTO PORTADA -->
     <div class="absolute inset-0 z-0">
       <img 
-        src="img/foto hero.png" 
+        src="img/foto hero.webp"
         alt="Feel Nothing hero"
-        class="w-full h-full object-cover" fetchpriority="high" decoding="async">
+        class="w-full h-full object-cover" fetchpriority="high" decoding="async" srcset="img/foto%20hero-240.webp 240w, img/foto%20hero-640.webp 640w, img/foto%20hero.webp 1080w" sizes="100vw">
     </div>
   </section>
 
@@ -132,11 +139,11 @@
         <a href="buzo-unruly-scene.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgbuzos/buzo negro 3.png" alt="Foto de buzo unruly scene" class="w-full h-full object-cover" data-product-main data-img-product="imgbuzos/buzo negro 3.png" data-img-lifestyle="imgbuzos/buzo negro 1.png" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo negro 1.png" alt="Foto alternativa 1 de buzo unruly scene" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo negro 2.png" alt="Foto alternativa 2 de buzo unruly scene" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo negro 4.png" alt="Foto alternativa 4 de buzo unruly scene" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo negro 5.png" alt="Foto alternativa 5 de buzo unruly scene" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgbuzos/buzo negro 3.webp" alt="Foto de buzo unruly scene" class="w-full h-full object-cover" data-product-main data-img-product="imgbuzos/buzo negro 3.webp" data-img-lifestyle="imgbuzos/buzo negro 1.webp" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20negro%203-240.webp 240w, imgbuzos/buzo%20negro%203-640.webp 640w, imgbuzos/buzo%20negro%203.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgbuzos/buzo%20negro%203-240.webp 240w, imgbuzos/buzo%20negro%203-640.webp 640w, imgbuzos/buzo%20negro%203.webp 1254w" data-img-lifestyle-srcset="imgbuzos/buzo%20negro%201-240.webp 240w, imgbuzos/buzo%20negro%201-640.webp 640w, imgbuzos/buzo%20negro%201.webp 840w">
+              <img src="imgbuzos/buzo negro 1.webp" alt="Foto alternativa 1 de buzo unruly scene" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20negro%201-240.webp 240w, imgbuzos/buzo%20negro%201-640.webp 640w, imgbuzos/buzo%20negro%201.webp 840w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/buzo negro 2.webp" alt="Foto alternativa 2 de buzo unruly scene" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20negro%202-240.webp 240w, imgbuzos/buzo%20negro%202-640.webp 640w, imgbuzos/buzo%20negro%202.webp 1051w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/buzo negro 4.webp" alt="Foto alternativa 4 de buzo unruly scene" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20negro%204-240.webp 240w, imgbuzos/buzo%20negro%204-640.webp 640w, imgbuzos/buzo%20negro%204.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/buzo negro 5.webp" alt="Foto alternativa 5 de buzo unruly scene" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20negro%205-240.webp 240w, imgbuzos/buzo%20negro%205-640.webp 640w, imgbuzos/buzo%20negro%205.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -149,11 +156,11 @@
         <a href="remera-your-fn-beige.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgremeras/beige-3.png" alt="Foto de remera oversize beige" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/beige-3.png" data-img-lifestyle="imgremeras/beige-1.png" loading="lazy" decoding="async">
-              <img src="imgremeras/beige-1.png" alt="Foto alternativa 1 de remera oversize beige" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/beige-2.png" alt="Foto alternativa 2 de remera oversize beige" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/beige-4.png" alt="Foto alternativa 4 de remera oversize beige" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/beige-5.png" alt="Foto alternativa 5 de remera oversize beige" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgremeras/beige-3.webp" alt="Foto de remera oversize beige" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/beige-3.webp" data-img-lifestyle="imgremeras/beige-1.webp" loading="lazy" decoding="async" srcset="imgremeras/beige-3-240.webp 240w, imgremeras/beige-3-640.webp 640w, imgremeras/beige-3.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgremeras/beige-3-240.webp 240w, imgremeras/beige-3-640.webp 640w, imgremeras/beige-3.webp 1254w" data-img-lifestyle-srcset="imgremeras/beige-1-240.webp 240w, imgremeras/beige-1-640.webp 640w, imgremeras/beige-1.webp 1100w">
+              <img src="imgremeras/beige-1.webp" alt="Foto alternativa 1 de remera oversize beige" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/beige-1-240.webp 240w, imgremeras/beige-1-640.webp 640w, imgremeras/beige-1.webp 1100w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/beige-2.webp" alt="Foto alternativa 2 de remera oversize beige" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/beige-2-240.webp 240w, imgremeras/beige-2-640.webp 640w, imgremeras/beige-2.webp 959w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/beige-4.webp" alt="Foto alternativa 4 de remera oversize beige" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/beige-4-240.webp 240w, imgremeras/beige-4-640.webp 640w, imgremeras/beige-4.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/beige-5.webp" alt="Foto alternativa 5 de remera oversize beige" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/beige-5-240.webp 240w, imgremeras/beige-5-640.webp 640w, imgremeras/beige-5.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -166,12 +173,12 @@
         <a href="pantalon-baggy-azul.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgpantalones/jean azul 3.png" alt="Foto para pantalón baggy azul" class="w-full h-full object-cover" data-product-main data-img-product="imgpantalones/jean azul 3.png" data-img-lifestyle="imgpantalones/jean azul 1.png" loading="lazy" decoding="async">
-              <img src="imgpantalones/jean azul 1.png" alt="Foto alternativa 1 para pantalón baggy azul" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgpantalones/jean azul 2.png" alt="Foto alternativa 2 para pantalón baggy azul" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgpantalones/jean azul 4.png" alt="Foto alternativa 4 para pantalón baggy azul" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgpantalones/jean azul 5.png" alt="Foto alternativa 5 para pantalón baggy azul" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgpantalones/jean azul 6.png" alt="Foto alternativa 6 para pantalón baggy azul" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgpantalones/jean azul 3.webp" alt="Foto para pantalón baggy azul" class="w-full h-full object-cover" data-product-main data-img-product="imgpantalones/jean azul 3.webp" data-img-lifestyle="imgpantalones/jean azul 1.webp" loading="lazy" decoding="async" srcset="imgpantalones/jean%20azul%203-240.webp 240w, imgpantalones/jean%20azul%203-640.webp 640w, imgpantalones/jean%20azul%203.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgpantalones/jean%20azul%203-240.webp 240w, imgpantalones/jean%20azul%203-640.webp 640w, imgpantalones/jean%20azul%203.webp 1254w" data-img-lifestyle-srcset="imgpantalones/jean%20azul%201-240.webp 240w, imgpantalones/jean%20azul%201-640.webp 640w, imgpantalones/jean%20azul%201.webp 707w">
+              <img src="imgpantalones/jean azul 1.webp" alt="Foto alternativa 1 para pantalón baggy azul" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/jean%20azul%201-240.webp 240w, imgpantalones/jean%20azul%201-640.webp 640w, imgpantalones/jean%20azul%201.webp 707w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgpantalones/jean azul 2.webp" alt="Foto alternativa 2 para pantalón baggy azul" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/jean%20azul%202-240.webp 240w, imgpantalones/jean%20azul%202-640.webp 640w, imgpantalones/jean%20azul%202.webp 722w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgpantalones/jean azul 4.webp" alt="Foto alternativa 4 para pantalón baggy azul" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/jean%20azul%204-240.webp 240w, imgpantalones/jean%20azul%204-640.webp 640w, imgpantalones/jean%20azul%204.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgpantalones/jean azul 5.webp" alt="Foto alternativa 5 para pantalón baggy azul" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/jean%20azul%205-240.webp 240w, imgpantalones/jean%20azul%205-640.webp 640w, imgpantalones/jean%20azul%205.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgpantalones/jean azul 6.webp" alt="Foto alternativa 6 para pantalón baggy azul" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/jean%20azul%206-240.webp 240w, imgpantalones/jean%20azul%206-640.webp 640w, imgpantalones/jean%20azul%206.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2]="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -184,11 +191,11 @@
         <a href="polo-verde.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgbuzos/polo verde 3.png" alt="Foto de polo verde" class="w-full h-full object-cover" data-product-main data-img-product="imgbuzos/polo verde 3.png" data-img-lifestyle="imgbuzos/polo verde 1.png" loading="lazy" decoding="async">
-              <img src="imgbuzos/polo verde 1.png" alt="Foto alternativa 1 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/polo verde 2.png" alt="Foto alternativa 2 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/polo verde 4.png" alt="Foto alternativa 4 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/polo verde 5.png" alt="Foto alternativa 5 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgbuzos/polo verde 3.webp" alt="Foto de polo verde" class="w-full h-full object-cover" data-product-main data-img-product="imgbuzos/polo verde 3.webp" data-img-lifestyle="imgbuzos/polo verde 1.webp" loading="lazy" decoding="async" srcset="imgbuzos/polo%20verde%203-240.webp 240w, imgbuzos/polo%20verde%203-640.webp 640w, imgbuzos/polo%20verde%203.webp 1004w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgbuzos/polo%20verde%203-240.webp 240w, imgbuzos/polo%20verde%203-640.webp 640w, imgbuzos/polo%20verde%203.webp 1004w" data-img-lifestyle-srcset="imgbuzos/polo%20verde%201-240.webp 240w, imgbuzos/polo%20verde%201-640.webp 640w, imgbuzos/polo%20verde%201.webp 1104w">
+              <img src="imgbuzos/polo verde 1.webp" alt="Foto alternativa 1 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/polo%20verde%201-240.webp 240w, imgbuzos/polo%20verde%201-640.webp 640w, imgbuzos/polo%20verde%201.webp 1104w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/polo verde 2.webp" alt="Foto alternativa 2 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/polo%20verde%202-240.webp 240w, imgbuzos/polo%20verde%202-640.webp 640w, imgbuzos/polo%20verde%202.webp 1093w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/polo verde 4.webp" alt="Foto alternativa 4 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/polo%20verde%204-240.webp 240w, imgbuzos/polo%20verde%204-640.webp 640w, imgbuzos/polo%20verde%204.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/polo verde 5.webp" alt="Foto alternativa 5 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/polo%20verde%205-240.webp 240w, imgbuzos/polo%20verde%205-640.webp 640w, imgbuzos/polo%20verde%205.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -206,10 +213,12 @@
     <div class="featured-products-shell mx-auto px-6">
       <div class="relative overflow-hidden shadow-2xl h-[500px] lg:h-[750px] fn-rounded-media bg-black">
         <video
-          data-video-src="img/feel-nothing-story-h264.mp4"
-          preload="metadata"
-          class="w-full h-full object-cover pointer-events-none"
-          autoplay loop muted playsinline></video>
+          data-video-src="img/feel-nothing-story-web.mp4"
+          data-video-src-mobile="img/feel-nothing-story-mobile.mp4"
+          data-video-poster="img/feel-nothing-story-poster.webp"
+          preload="none"
+          class="w-full h-full object-cover"
+          loop muted playsinline></video>
       </div>
     </div>
   </section>
@@ -227,12 +236,12 @@
         <a href="remera-your-fn-gris.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgremeras/gris-3.png" alt="Foto de remera gris" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/gris-3.png" data-img-lifestyle="imgremeras/gris-1.png" loading="lazy" decoding="async">
-              <img src="imgremeras/gris-1.png" alt="Foto alternativa 1 de remera gris" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/gris-2.png" alt="Foto alternativa 2 de remera gris" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/gris-4.png" alt="Foto alternativa 4 de remera gris" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/gris-5.png" alt="Foto alternativa 5 de remera gris" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/gris-6.png" alt="Foto alternativa 6 de remera gris" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgremeras/gris-3.webp" alt="Foto de remera gris" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/gris-3.webp" data-img-lifestyle="imgremeras/gris-1.webp" loading="lazy" decoding="async" srcset="imgremeras/gris-3-240.webp 240w, imgremeras/gris-3-640.webp 640w, imgremeras/gris-3.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgremeras/gris-3-240.webp 240w, imgremeras/gris-3-640.webp 640w, imgremeras/gris-3.webp 1254w" data-img-lifestyle-srcset="imgremeras/gris-1-240.webp 240w, imgremeras/gris-1-640.webp 640w, imgremeras/gris-1.webp 1146w">
+              <img src="imgremeras/gris-1.webp" alt="Foto alternativa 1 de remera gris" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/gris-1-240.webp 240w, imgremeras/gris-1-640.webp 640w, imgremeras/gris-1.webp 1146w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/gris-2.webp" alt="Foto alternativa 2 de remera gris" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/gris-2-240.webp 240w, imgremeras/gris-2-640.webp 640w, imgremeras/gris-2.webp 1110w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/gris-4.webp" alt="Foto alternativa 4 de remera gris" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/gris-4-240.webp 240w, imgremeras/gris-4-640.webp 640w, imgremeras/gris-4.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/gris-5.webp" alt="Foto alternativa 5 de remera gris" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/gris-5-240.webp 240w, imgremeras/gris-5-640.webp 640w, imgremeras/gris-5.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/gris-6.webp" alt="Foto alternativa 6 de remera gris" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/gris-6-240.webp 240w, imgremeras/gris-6-640.webp 640w, imgremeras/gris-6.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -245,11 +254,11 @@
         <a href="buzo-elevated-essentials.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgbuzos/buzo vino 3.png" alt="Foto de buzo elevated essentials" class="w-full h-full object-cover" data-product-main data-img-product="imgbuzos/buzo vino 3.png" data-img-lifestyle="imgbuzos/buzo vino 1.png" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo vino 1.png" alt="Foto alternativa 1 de buzo elevated essentials" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo vino 2.png" alt="Foto alternativa 2 de buzo elevated essentials" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo vino 4.png" alt="Foto alternativa 4 de buzo elevated essentials" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo vino 5.png" alt="Foto alternativa 5 de buzo elevated essentials" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgbuzos/buzo vino 3.webp" alt="Foto de buzo elevated essentials" class="w-full h-full object-cover" data-product-main data-img-product="imgbuzos/buzo vino 3.webp" data-img-lifestyle="imgbuzos/buzo vino 1.webp" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20vino%203-240.webp 240w, imgbuzos/buzo%20vino%203-640.webp 640w, imgbuzos/buzo%20vino%203.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgbuzos/buzo%20vino%203-240.webp 240w, imgbuzos/buzo%20vino%203-640.webp 640w, imgbuzos/buzo%20vino%203.webp 1254w" data-img-lifestyle-srcset="imgbuzos/buzo%20vino%201-240.webp 240w, imgbuzos/buzo%20vino%201-640.webp 640w, imgbuzos/buzo%20vino%201.webp 832w">
+              <img src="imgbuzos/buzo vino 1.webp" alt="Foto alternativa 1 de buzo elevated essentials" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20vino%201-240.webp 240w, imgbuzos/buzo%20vino%201-640.webp 640w, imgbuzos/buzo%20vino%201.webp 832w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/buzo vino 2.webp" alt="Foto alternativa 2 de buzo elevated essentials" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20vino%202-240.webp 240w, imgbuzos/buzo%20vino%202-640.webp 640w, imgbuzos/buzo%20vino%202.webp 864w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/buzo vino 4.webp" alt="Foto alternativa 4 de buzo elevated essentials" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20vino%204-240.webp 240w, imgbuzos/buzo%20vino%204-640.webp 640w, imgbuzos/buzo%20vino%204.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/buzo vino 5.webp" alt="Foto alternativa 5 de buzo elevated essentials" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20vino%205-240.webp 240w, imgbuzos/buzo%20vino%205-640.webp 640w, imgbuzos/buzo%20vino%205.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -262,11 +271,11 @@
         <a href="polo-verde.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgbuzos/polo verde 3.png" alt="Foto de polo verde" class="w-full h-full object-cover" data-product-main data-img-product="imgbuzos/polo verde 3.png" data-img-lifestyle="imgbuzos/polo verde 1.png" loading="lazy" decoding="async">
-              <img src="imgbuzos/polo verde 1.png" alt="Foto alternativa 1 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/polo verde 2.png" alt="Foto alternativa 2 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/polo verde 4.png" alt="Foto alternativa 4 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/polo verde 5.png" alt="Foto alternativa 5 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgbuzos/polo verde 3.webp" alt="Foto de polo verde" class="w-full h-full object-cover" data-product-main data-img-product="imgbuzos/polo verde 3.webp" data-img-lifestyle="imgbuzos/polo verde 1.webp" loading="lazy" decoding="async" srcset="imgbuzos/polo%20verde%203-240.webp 240w, imgbuzos/polo%20verde%203-640.webp 640w, imgbuzos/polo%20verde%203.webp 1004w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgbuzos/polo%20verde%203-240.webp 240w, imgbuzos/polo%20verde%203-640.webp 640w, imgbuzos/polo%20verde%203.webp 1004w" data-img-lifestyle-srcset="imgbuzos/polo%20verde%201-240.webp 240w, imgbuzos/polo%20verde%201-640.webp 640w, imgbuzos/polo%20verde%201.webp 1104w">
+              <img src="imgbuzos/polo verde 1.webp" alt="Foto alternativa 1 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/polo%20verde%201-240.webp 240w, imgbuzos/polo%20verde%201-640.webp 640w, imgbuzos/polo%20verde%201.webp 1104w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/polo verde 2.webp" alt="Foto alternativa 2 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/polo%20verde%202-240.webp 240w, imgbuzos/polo%20verde%202-640.webp 640w, imgbuzos/polo%20verde%202.webp 1093w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/polo verde 4.webp" alt="Foto alternativa 4 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/polo%20verde%204-240.webp 240w, imgbuzos/polo%20verde%204-640.webp 640w, imgbuzos/polo%20verde%204.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/polo verde 5.webp" alt="Foto alternativa 5 de polo verde" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/polo%20verde%205-240.webp 240w, imgbuzos/polo%20verde%205-640.webp 640w, imgbuzos/polo%20verde%205.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -279,12 +288,12 @@
         <a href="pantalon-baggy-negro.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgpantalones/jean negro 3.png" alt="Foto para pantalón baggy negro" class="w-full h-full object-cover" data-product-main data-img-product="imgpantalones/jean negro 3.png" data-img-lifestyle="imgpantalones/jean negro 1.png" loading="lazy" decoding="async">
-              <img src="imgpantalones/jean negro 1.png" alt="Foto alternativa 1 para pantalón baggy negro" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgpantalones/jean negro 2.png" alt="Foto alternativa 2 para pantalón baggy negro" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgpantalones/jean negro 4.png" alt="Foto alternativa 4 para pantalón baggy negro" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgpantalones/jean negro 5.png" alt="Foto alternativa 5 para pantalón baggy negro" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgpantalones/jean negro 6.png" alt="Foto alternativa 6 para pantalón baggy negro" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgpantalones/jean negro 3.webp" alt="Foto para pantalón baggy negro" class="w-full h-full object-cover" data-product-main data-img-product="imgpantalones/jean negro 3.webp" data-img-lifestyle="imgpantalones/jean negro 1.webp" loading="lazy" decoding="async" srcset="imgpantalones/jean%20negro%203-240.webp 240w, imgpantalones/jean%20negro%203-640.webp 640w, imgpantalones/jean%20negro%203.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgpantalones/jean%20negro%203-240.webp 240w, imgpantalones/jean%20negro%203-640.webp 640w, imgpantalones/jean%20negro%203.webp 1254w" data-img-lifestyle-srcset="imgpantalones/jean%20negro%201-240.webp 240w, imgpantalones/jean%20negro%201-640.webp 640w, imgpantalones/jean%20negro%201.webp 709w">
+              <img src="imgpantalones/jean negro 1.webp" alt="Foto alternativa 1 para pantalón baggy negro" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/jean%20negro%201-240.webp 240w, imgpantalones/jean%20negro%201-640.webp 640w, imgpantalones/jean%20negro%201.webp 709w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgpantalones/jean negro 2.webp" alt="Foto alternativa 2 para pantalón baggy negro" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/jean%20negro%202-240.webp 240w, imgpantalones/jean%20negro%202-640.webp 640w, imgpantalones/jean%20negro%202.webp 657w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgpantalones/jean negro 4.webp" alt="Foto alternativa 4 para pantalón baggy negro" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/jean%20negro%204-240.webp 240w, imgpantalones/jean%20negro%204-640.webp 640w, imgpantalones/jean%20negro%204.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgpantalones/jean negro 5.webp" alt="Foto alternativa 5 para pantalón baggy negro" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/jean%20negro%205-240.webp 240w, imgpantalones/jean%20negro%205-640.webp 640w, imgpantalones/jean%20negro%205.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgpantalones/jean negro 6.webp" alt="Foto alternativa 6 para pantalón baggy negro" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/jean%20negro%206-240.webp 240w, imgpantalones/jean%20negro%206-640.webp 640w, imgpantalones/jean%20negro%206.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -305,9 +314,9 @@
         <a href="remeras.html" class="group products-showcase-card">
           <div class="products-showcase-card__media relative overflow-hidden">
             <img 
-              src="img/catalogo remeras.png" 
+              src="img/catalogo remeras.webp"
               alt="Remeras"
-              class="w-full h-full object-cover" loading="lazy" decoding="async">
+              class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="img/catalogo%20remeras-240.webp 240w, img/catalogo%20remeras-640.webp 640w, img/catalogo%20remeras.webp 892w" sizes="(max-width: 600px) 80vw, 33vw">
           </div>
           <div class="products-showcase-card__overlay">
             <h3 class="products-showcase-card__title">Remeras</h3>
@@ -317,9 +326,9 @@
         <a href="pantalones.html" class="group products-showcase-card">
           <div class="products-showcase-card__media relative overflow-hidden">
             <img
-              src="img/catalogo pantalones.png"
+              src="img/catalogo pantalones.webp"
               alt="Pantalones"
-              class="w-full h-full object-cover" loading="lazy" decoding="async">
+              class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="img/catalogo%20pantalones-240.webp 240w, img/catalogo%20pantalones-640.webp 640w, img/catalogo%20pantalones.webp 941w" sizes="(max-width: 600px) 80vw, 33vw">
           </div>
           <div class="products-showcase-card__overlay">
             <h3 class="products-showcase-card__title">Pantalones</h3>
@@ -329,9 +338,9 @@
         <a href="buzos.html" class="group products-showcase-card">
           <div class="products-showcase-card__media relative overflow-hidden">
             <img
-              src="img/catalogo buzos.png"
+              src="img/catalogo buzos.webp"
               alt="Buzos"
-              class="w-full h-full object-cover" loading="lazy" decoding="async">
+              class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="img/catalogo%20buzos-240.webp 240w, img/catalogo%20buzos-640.webp 640w, img/catalogo%20buzos.webp 1086w" sizes="(max-width: 600px) 80vw, 33vw">
           </div>
           <div class="products-showcase-card__overlay">
             <h3 class="products-showcase-card__title">Buzos</h3>
@@ -355,11 +364,11 @@
         <a href="buzo-feelnothingstudios.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgbuzos/buzo beige 3.png" alt="Foto de buzo feelnothingstudios" class="w-full h-full object-cover" data-product-main data-img-product="imgbuzos/buzo beige 3.png" data-img-lifestyle="imgbuzos/buzo beige 1.png" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo beige 1.png" alt="Foto alternativa 1 de buzo feelnothingstudios" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo beige 2.png" alt="Foto alternativa 2 de buzo feelnothingstudios" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo beige 4.png" alt="Foto alternativa 4 de buzo feelnothingstudios" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgbuzos/buzo beige 5.png" alt="Foto alternativa 5 de buzo feelnothingstudios" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgbuzos/buzo beige 3.webp" alt="Foto de buzo feelnothingstudios" class="w-full h-full object-cover" data-product-main data-img-product="imgbuzos/buzo beige 3.webp" data-img-lifestyle="imgbuzos/buzo beige 1.webp" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20beige%203-240.webp 240w, imgbuzos/buzo%20beige%203-640.webp 640w, imgbuzos/buzo%20beige%203.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgbuzos/buzo%20beige%203-240.webp 240w, imgbuzos/buzo%20beige%203-640.webp 640w, imgbuzos/buzo%20beige%203.webp 1254w" data-img-lifestyle-srcset="imgbuzos/buzo%20beige%201-240.webp 240w, imgbuzos/buzo%20beige%201-640.webp 640w, imgbuzos/buzo%20beige%201.webp 927w">
+              <img src="imgbuzos/buzo beige 1.webp" alt="Foto alternativa 1 de buzo feelnothingstudios" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20beige%201-240.webp 240w, imgbuzos/buzo%20beige%201-640.webp 640w, imgbuzos/buzo%20beige%201.webp 927w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/buzo beige 2.webp" alt="Foto alternativa 2 de buzo feelnothingstudios" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20beige%202-240.webp 240w, imgbuzos/buzo%20beige%202-640.webp 640w, imgbuzos/buzo%20beige%202.webp 915w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/buzo beige 4.webp" alt="Foto alternativa 4 de buzo feelnothingstudios" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20beige%204-240.webp 240w, imgbuzos/buzo%20beige%204-640.webp 640w, imgbuzos/buzo%20beige%204.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgbuzos/buzo beige 5.webp" alt="Foto alternativa 5 de buzo feelnothingstudios" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgbuzos/buzo%20beige%205-240.webp 240w, imgbuzos/buzo%20beige%205-640.webp 640w, imgbuzos/buzo%20beige%205.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -372,12 +381,12 @@
         <a href="remera-street-culture-negra.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgremeras/negro-3.png" alt="Foto de remera oversize negra" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/negro-3.png" data-img-lifestyle="imgremeras/negro-1.png" loading="lazy" decoding="async">
-              <img src="imgremeras/negro-1.png" alt="Foto alternativa 1 de remera oversize negra" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/negro-2.png" alt="Foto alternativa 2 de remera oversize negra" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/negro-4.png" alt="Foto alternativa 4 de remera oversize negra" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/negro-5.png" alt="Foto alternativa 5 de remera oversize negra" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/negro-6.png" alt="Foto alternativa 6 de remera oversize negra" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgremeras/negro-3.webp" alt="Foto de remera oversize negra" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/negro-3.webp" data-img-lifestyle="imgremeras/negro-1.webp" loading="lazy" decoding="async" srcset="imgremeras/negro-3-240.webp 240w, imgremeras/negro-3-640.webp 640w, imgremeras/negro-3.webp 1081w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgremeras/negro-3-240.webp 240w, imgremeras/negro-3-640.webp 640w, imgremeras/negro-3.webp 1081w" data-img-lifestyle-srcset="imgremeras/negro-1-240.webp 240w, imgremeras/negro-1-640.webp 640w, imgremeras/negro-1.webp 1135w">
+              <img src="imgremeras/negro-1.webp" alt="Foto alternativa 1 de remera oversize negra" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/negro-1-240.webp 240w, imgremeras/negro-1-640.webp 640w, imgremeras/negro-1.webp 1135w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/negro-2.webp" alt="Foto alternativa 2 de remera oversize negra" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/negro-2-240.webp 240w, imgremeras/negro-2-640.webp 640w, imgremeras/negro-2.webp 1060w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/negro-4.webp" alt="Foto alternativa 4 de remera oversize negra" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/negro-4-240.webp 240w, imgremeras/negro-4-640.webp 640w, imgremeras/negro-4.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/negro-5.webp" alt="Foto alternativa 5 de remera oversize negra" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/negro-5-240.webp 240w, imgremeras/negro-5-640.webp 640w, imgremeras/negro-5.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/negro-6.webp" alt="Foto alternativa 6 de remera oversize negra" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/negro-6-240.webp 240w, imgremeras/negro-6-640.webp 640w, imgremeras/negro-6.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -390,11 +399,11 @@
         <a href="bermuda-34-azul.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgpantalones/bermuda azul 3.png" alt="Foto para bermuda 3/4 azul" class="w-full h-full object-cover" data-product-main data-img-product="imgpantalones/bermuda azul 3.png" data-img-lifestyle="imgpantalones/bermuda azul 1.png" loading="lazy" decoding="async">
-              <img src="imgpantalones/bermuda azul 1.png" alt="Foto alternativa 1 para bermuda 3/4 azul" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgpantalones/bermuda azul 2.png" alt="Foto alternativa 2 para bermuda 3/4 azul" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgpantalones/bermuda azul 4.png" alt="Foto alternativa 4 para bermuda 3/4 azul" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgpantalones/bermuda azul 6.png" alt="Foto alternativa 6 para bermuda 3/4 azul" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgpantalones/bermuda azul 3.webp" alt="Foto para bermuda 3/4 azul" class="w-full h-full object-cover" data-product-main data-img-product="imgpantalones/bermuda azul 3.webp" data-img-lifestyle="imgpantalones/bermuda azul 1.webp" loading="lazy" decoding="async" srcset="imgpantalones/bermuda%20azul%203-240.webp 240w, imgpantalones/bermuda%20azul%203-640.webp 640w, imgpantalones/bermuda%20azul%203.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgpantalones/bermuda%20azul%203-240.webp 240w, imgpantalones/bermuda%20azul%203-640.webp 640w, imgpantalones/bermuda%20azul%203.webp 1254w" data-img-lifestyle-srcset="imgpantalones/bermuda%20azul%201-240.webp 240w, imgpantalones/bermuda%20azul%201-640.webp 640w, imgpantalones/bermuda%20azul%201.webp 858w">
+              <img src="imgpantalones/bermuda azul 1.webp" alt="Foto alternativa 1 para bermuda 3/4 azul" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/bermuda%20azul%201-240.webp 240w, imgpantalones/bermuda%20azul%201-640.webp 640w, imgpantalones/bermuda%20azul%201.webp 858w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgpantalones/bermuda azul 2.webp" alt="Foto alternativa 2 para bermuda 3/4 azul" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/bermuda%20azul%202-240.webp 240w, imgpantalones/bermuda%20azul%202-640.webp 640w, imgpantalones/bermuda%20azul%202.webp 865w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgpantalones/bermuda azul 4.webp" alt="Foto alternativa 4 para bermuda 3/4 azul" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/bermuda%20azul%204-240.webp 240w, imgpantalones/bermuda%20azul%204-640.webp 640w, imgpantalones/bermuda%20azul%204.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgpantalones/bermuda azul 6.webp" alt="Foto alternativa 6 para bermuda 3/4 azul" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgpantalones/bermuda%20azul%206-240.webp 240w, imgpantalones/bermuda%20azul%206-640.webp 640w, imgpantalones/bermuda%20azul%206.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -407,12 +416,12 @@
         <a href="remera-street-culture-marron.html" class="group catalog-card">
           <div class="relative">
             <div class="catalog-card__media">
-              <img src="imgremeras/marron-3.png" alt="Foto de remera street culture marrón" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/marron-3.png" data-img-lifestyle="imgremeras/marron-1.png" loading="lazy" decoding="async">
-              <img src="imgremeras/marron-1.png" alt="Foto alternativa 1 de remera street culture marrón" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/marron-2.png" alt="Foto alternativa 2 de remera street culture marrón" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/marron-4.png" alt="Foto alternativa 4 de remera street culture marrón" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/marron-5.png" alt="Foto alternativa 5 de remera street culture marrón" class="w-full h-full object-cover" loading="lazy" decoding="async">
-              <img src="imgremeras/marron-6.png" alt="Foto alternativa 6 de remera street culture marrón" class="w-full h-full object-cover" loading="lazy" decoding="async">
+              <img src="imgremeras/marron-3.webp" alt="Foto de remera street culture marrón" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/marron-3.webp" data-img-lifestyle="imgremeras/marron-1.webp" loading="lazy" decoding="async" srcset="imgremeras/marron-3-240.webp 240w, imgremeras/marron-3-640.webp 640w, imgremeras/marron-3.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgremeras/marron-3-240.webp 240w, imgremeras/marron-3-640.webp 640w, imgremeras/marron-3.webp 1254w" data-img-lifestyle-srcset="imgremeras/marron-1-240.webp 240w, imgremeras/marron-1-640.webp 640w, imgremeras/marron-1.webp 914w">
+              <img src="imgremeras/marron-1.webp" alt="Foto alternativa 1 de remera street culture marrón" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/marron-1-240.webp 240w, imgremeras/marron-1-640.webp 640w, imgremeras/marron-1.webp 914w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/marron-2.webp" alt="Foto alternativa 2 de remera street culture marrón" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/marron-2-240.webp 240w, imgremeras/marron-2-640.webp 640w, imgremeras/marron-2.webp 936w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/marron-4.webp" alt="Foto alternativa 4 de remera street culture marrón" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/marron-4-240.webp 240w, imgremeras/marron-4-640.webp 640w, imgremeras/marron-4.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/marron-5.webp" alt="Foto alternativa 5 de remera street culture marrón" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/marron-5-240.webp 240w, imgremeras/marron-5-640.webp 640w, imgremeras/marron-5.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+              <img src="imgremeras/marron-6.webp" alt="Foto alternativa 6 de remera street culture marrón" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/marron-6-240.webp 240w, imgremeras/marron-6-640.webp 640w, imgremeras/marron-6.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </div>
             <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
           </div>
@@ -429,7 +438,7 @@
   <section class="products-section bg-black" style="padding-bottom: 2.75rem !important;">
     <div class="featured-products-shell mx-auto px-6">
       <div class="relative overflow-hidden shadow-2xl h-[500px] lg:h-[800px] fn-rounded-media">
-        <img src="img/E43EE876-FC54-4DE5-B98A-ACD612E29BDB.jpg" alt="Etiquetas y stickers de Feel Nothing" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        <img src="img/E43EE876-FC54-4DE5-B98A-ACD612E29BDB.webp" alt="Etiquetas y stickers de Feel Nothing" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="img/E43EE876-FC54-4DE5-B98A-ACD612E29BDB-240.webp 240w, img/E43EE876-FC54-4DE5-B98A-ACD612E29BDB-640.webp 640w, img/E43EE876-FC54-4DE5-B98A-ACD612E29BDB.webp 1179w" sizes="100vw">
       </div>
     </div>
   </section>
@@ -512,41 +521,12 @@
 
   <!-- JavaScript -->
   <script>
-    // Spotlight card effect
     document.addEventListener('DOMContentLoaded', () => {
-      const brandLoader = document.querySelector('.brand-loader');
-      
-      if (!sessionStorage.getItem('brand-loader-shown')) {
-        window.setTimeout(() => {
-          document.body.classList.add('page-loaded');
-          document.body.classList.remove('is-loading');
-
-          window.setTimeout(() => {
-            brandLoader?.remove();
-            sessionStorage.setItem('brand-loader-shown', 'true');
-          }, 560);
-        }, 2000);
-      } else {
-        brandLoader?.remove();
-        document.body.classList.add('page-loaded');
-        document.body.classList.remove('is-loading');
-      }
-
-      const cards = document.querySelectorAll('.spotlight-card');
-      cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
-        });
-      });
-
       // Navigation active state
-      document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', function(e) {
-          document.querySelectorAll('.nav-link').forEach(l => {
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach(link => {
+        link.addEventListener('click', function() {
+          links.forEach(l => {
             l.classList.remove('active');
             const indicator = l.querySelector('.nav-link__indicator');
             if (indicator) indicator.style.width = '0';
@@ -563,12 +543,5 @@
 
 
   </script>
-<script src="js/mobile-menu.js"></script>
-<script src="js/footer-accordion.js"></script>
-<script src="js/cart.js"></script>
-<script src="js/quick-add.js"></script>
-<script src="js/catalog-view.js"></script>
-<script src="js/story-video.js"></script>
-  <script src="js/reviews-chat.js"></script>
 </body>
 </html>

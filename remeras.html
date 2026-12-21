@@ -7,15 +7,21 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/header-hero.css">
   <link rel="stylesheet" href="css/reviews-chat.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <script>
-    if (sessionStorage.getItem('brand-loader-shown')) {
-      document.documentElement.classList.add('brand-loader-off');
-    }
+    try {
+      if (sessionStorage.getItem('brand-loader-shown')) document.documentElement.classList.add('brand-loader-off');
+    } catch {}
+    window.setTimeout(() => document.documentElement.classList.add('brand-loader-off'), 1200);
   </script>
+  <noscript><style>html .brand-loader { display: none !important; } body.is-loading { overflow: visible; }</style></noscript>
+  <script defer src="js/page-loader.js"></script>
+  <script defer src="js/mobile-menu.js"></script>
+  <script defer src="js/footer-accordion.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/quick-add.js"></script>
+  <script defer src="js/catalog-view.js"></script>
+  <script defer src="js/reviews-chat.js"></script>
 </head>
 <body class="is-loading light-theme catalog-page-body remeras-catalog-page antialiased selection:bg-red-600 selection:text-white">
   <div class="brand-loader" aria-label="Cargando FEEL NOTHING" role="status">
@@ -131,8 +137,8 @@
         <div class="relative">
           <div class="catalog-card__media">
             <span class="catalog-badge--new-in">NEW IN</span>
-            <img src="imgremeras/remera-feelnthng-camuflada-negra-1.png" alt="REMERA FEELNTHNG CAMUFLADA color Negra" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/remera-feelnthng-camuflada-negra-2.png" alt="remera feelnthng camuflada negra vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/remera-feelnthng-camuflada-negra-1.webp" alt="REMERA FEELNTHNG CAMUFLADA color Negra" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-feelnthng-camuflada-negra-1-240.webp 240w, imgremeras/remera-feelnthng-camuflada-negra-1-640.webp 640w, imgremeras/remera-feelnthng-camuflada-negra-1.webp 892w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/remera-feelnthng-camuflada-negra-2.webp" alt="remera feelnthng camuflada negra vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-feelnthng-camuflada-negra-2-240.webp 240w, imgremeras/remera-feelnthng-camuflada-negra-2-640.webp 640w, imgremeras/remera-feelnthng-camuflada-negra-2.webp 894w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar REMERA FEELNTHNG CAMUFLADA color Negra al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
@@ -146,8 +152,8 @@
         <div class="relative">
           <div class="catalog-card__media">
             <span class="catalog-badge--new-in">NEW IN</span>
-            <img src="imgremeras/remera-feelnthng-camuflada-marron-1.png" alt="REMERA FEELNTHNG CAMUFLADA color Marrón" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/remera-feelnthng-camuflada-marron-2.png" alt="remera feelnthng camuflada marron vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/remera-feelnthng-camuflada-marron-1.webp" alt="REMERA FEELNTHNG CAMUFLADA color Marrón" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-feelnthng-camuflada-marron-1-240.webp 240w, imgremeras/remera-feelnthng-camuflada-marron-1-640.webp 640w, imgremeras/remera-feelnthng-camuflada-marron-1.webp 805w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/remera-feelnthng-camuflada-marron-2.webp" alt="remera feelnthng camuflada marron vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-feelnthng-camuflada-marron-2-240.webp 240w, imgremeras/remera-feelnthng-camuflada-marron-2-640.webp 640w, imgremeras/remera-feelnthng-camuflada-marron-2.webp 802w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar REMERA FEELNTHNG CAMUFLADA color Marrón al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
@@ -161,8 +167,8 @@
         <div class="relative">
           <div class="catalog-card__media">
             <span class="catalog-badge--new-in">NEW IN</span>
-            <img src="imgremeras/remera-3313-beige-1.png" alt="REMERA N° 3313 color Beige" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/remera-3313-beige-2.png" alt="REMERA N° 3313 beige vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/remera-3313-beige-1.webp" alt="REMERA N° 3313 color Beige" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-3313-beige-1-240.webp 240w, imgremeras/remera-3313-beige-1-640.webp 640w, imgremeras/remera-3313-beige-1.webp 967w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/remera-3313-beige-2.webp" alt="REMERA N° 3313 beige vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-3313-beige-2-240.webp 240w, imgremeras/remera-3313-beige-2-640.webp 640w, imgremeras/remera-3313-beige-2.webp 941w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar REMERA N° 3313 color Beige al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
         </div>
@@ -175,8 +181,8 @@
         <div class="relative">
           <div class="catalog-card__media">
             <span class="catalog-badge--new-in">NEW IN</span>
-            <img src="imgremeras/remera-3313-gris-1.png" alt="REMERA N° 3313 color Gris" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/remera-3313-gris-2.png" alt="remera 3313 gris vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/remera-3313-gris-1.webp" alt="REMERA N° 3313 color Gris" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-3313-gris-1-240.webp 240w, imgremeras/remera-3313-gris-1-640.webp 640w, imgremeras/remera-3313-gris-1.webp 921w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/remera-3313-gris-2.webp" alt="remera 3313 gris vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-3313-gris-2-240.webp 240w, imgremeras/remera-3313-gris-2-640.webp 640w, imgremeras/remera-3313-gris-2.webp 882w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar REMERA N° 3313 color Gris al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
@@ -190,8 +196,8 @@
         <div class="relative">
           <div class="catalog-card__media">
             <span class="catalog-badge--new-in">NEW IN</span>
-            <img src="imgremeras/remera-always-grateful-marron-1.png" alt="REMERA ALWAYS GRATEFUL color Marrón" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/remera-always-grateful-marron-2.png" alt="remera always grateful marron vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/remera-always-grateful-marron-1.webp" alt="REMERA ALWAYS GRATEFUL color Marrón" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-always-grateful-marron-1-240.webp 240w, imgremeras/remera-always-grateful-marron-1-640.webp 640w, imgremeras/remera-always-grateful-marron-1.webp 806w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/remera-always-grateful-marron-2.webp" alt="remera always grateful marron vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-always-grateful-marron-2-240.webp 240w, imgremeras/remera-always-grateful-marron-2-640.webp 640w, imgremeras/remera-always-grateful-marron-2.webp 804w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar REMERA ALWAYS GRATEFUL color Marrón al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
@@ -205,8 +211,8 @@
         <div class="relative">
           <div class="catalog-card__media">
             <span class="catalog-badge--new-in">NEW IN</span>
-            <img src="imgremeras/remera-always-grateful-negra-1.png" alt="REMERA ALWAYS GRATEFUL color Negra" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/remera-always-grateful-negra-2.png" alt="remera always grateful negra vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/remera-always-grateful-negra-1.webp" alt="REMERA ALWAYS GRATEFUL color Negra" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-always-grateful-negra-1-240.webp 240w, imgremeras/remera-always-grateful-negra-1-640.webp 640w, imgremeras/remera-always-grateful-negra-1.webp 891w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/remera-always-grateful-negra-2.webp" alt="remera always grateful negra vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-always-grateful-negra-2-240.webp 240w, imgremeras/remera-always-grateful-negra-2-640.webp 640w, imgremeras/remera-always-grateful-negra-2.webp 889w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar REMERA ALWAYS GRATEFUL color Negra al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
@@ -220,8 +226,8 @@
         <div class="relative">
           <div class="catalog-card__media">
             <span class="catalog-badge--new-in">NEW IN</span>
-            <img src="imgremeras/remera-sound-crew-negra-1.png" alt="REMERA SOUND CREW color Negra" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/remera-sound-crew-negra-2.png" alt="remera sound crew negra vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/remera-sound-crew-negra-1.webp" alt="REMERA SOUND CREW color Negra" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-sound-crew-negra-1-240.webp 240w, imgremeras/remera-sound-crew-negra-1-640.webp 640w, imgremeras/remera-sound-crew-negra-1.webp 895w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/remera-sound-crew-negra-2.webp" alt="remera sound crew negra vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-sound-crew-negra-2-240.webp 240w, imgremeras/remera-sound-crew-negra-2-640.webp 640w, imgremeras/remera-sound-crew-negra-2.webp 895w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar REMERA SOUND CREW color Negra al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
@@ -235,8 +241,8 @@
         <div class="relative">
           <div class="catalog-card__media">
             <span class="catalog-badge--new-in">NEW IN</span>
-            <img src="imgremeras/remera-sound-crew-marron-1.png" alt="REMERA SOUND CREW color Marrón" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/remera-sound-crew-marron-2.png" alt="remera sound crew marron vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/remera-sound-crew-marron-1.webp" alt="REMERA SOUND CREW color Marrón" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-sound-crew-marron-1-240.webp 240w, imgremeras/remera-sound-crew-marron-1-640.webp 640w, imgremeras/remera-sound-crew-marron-1.webp 806w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/remera-sound-crew-marron-2.webp" alt="remera sound crew marron vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-sound-crew-marron-2-240.webp 240w, imgremeras/remera-sound-crew-marron-2-640.webp 640w, imgremeras/remera-sound-crew-marron-2.webp 808w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar REMERA SOUND CREW color Marrón al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
@@ -250,8 +256,8 @@
         <div class="relative">
           <div class="catalog-card__media">
             <span class="catalog-badge--new-in">NEW IN</span>
-            <img src="imgremeras/remera-summer-beige-1.png" alt="REMERA SUMMER color Beige" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/remera-summer-beige-2.png" alt="REMERA SUMMER beige vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/remera-summer-beige-1.webp" alt="REMERA SUMMER color Beige" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-summer-beige-1-240.webp 240w, imgremeras/remera-summer-beige-1-640.webp 640w, imgremeras/remera-summer-beige-1.webp 943w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/remera-summer-beige-2.webp" alt="REMERA SUMMER beige vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-summer-beige-2-240.webp 240w, imgremeras/remera-summer-beige-2-640.webp 640w, imgremeras/remera-summer-beige-2.webp 965w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar REMERA SUMMER color Beige al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
         </div>
@@ -264,8 +270,8 @@
         <div class="relative">
           <div class="catalog-card__media">
             <span class="catalog-badge--new-in">NEW IN</span>
-            <img src="imgremeras/remera-summer-gris-1.png" alt="REMERA SUMMER color Gris" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/remera-summer-gris-2.png" alt="remera summer gris vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/remera-summer-gris-1.webp" alt="REMERA SUMMER color Gris" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-summer-gris-1-240.webp 240w, imgremeras/remera-summer-gris-1-640.webp 640w, imgremeras/remera-summer-gris-1.webp 873w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/remera-summer-gris-2.webp" alt="remera summer gris vista de atrás" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/remera-summer-gris-2-240.webp 240w, imgremeras/remera-summer-gris-2-640.webp 640w, imgremeras/remera-summer-gris-2.webp 922w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar REMERA SUMMER color Gris al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
@@ -278,12 +284,12 @@
       <a href="remera-street-culture-marron.html" class="group catalog-card">
         <div class="relative">
           <div class="catalog-card__media">
-            <img src="imgremeras/marron-1.png" alt="REMERA STREET CULTURE" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/marron-1.png" data-img-lifestyle="imgremeras/marron-3.png" loading="lazy" decoding="async">
-            <img src="imgremeras/marron-2.png" alt="REMERA STREET CULTURE vista 2" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/marron-3.png" alt="REMERA STREET CULTURE vista 3" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/marron-4.png" alt="REMERA STREET CULTURE vista 4" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/marron-5.png" alt="REMERA STREET CULTURE vista 5" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/marron-6.png" alt="REMERA STREET CULTURE vista 6" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/marron-1.webp" alt="REMERA STREET CULTURE" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/marron-1.webp" data-img-lifestyle="imgremeras/marron-3.webp" loading="eager" decoding="async" srcset="imgremeras/marron-1-240.webp 240w, imgremeras/marron-1-640.webp 640w, imgremeras/marron-1.webp 914w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgremeras/marron-1-240.webp 240w, imgremeras/marron-1-640.webp 640w, imgremeras/marron-1.webp 914w" data-img-lifestyle-srcset="imgremeras/marron-3-240.webp 240w, imgremeras/marron-3-640.webp 640w, imgremeras/marron-3.webp 1254w" fetchpriority="high">
+            <img src="imgremeras/marron-2.webp" alt="REMERA STREET CULTURE vista 2" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/marron-2-240.webp 240w, imgremeras/marron-2-640.webp 640w, imgremeras/marron-2.webp 936w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/marron-3.webp" alt="REMERA STREET CULTURE vista 3" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/marron-3-240.webp 240w, imgremeras/marron-3-640.webp 640w, imgremeras/marron-3.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/marron-4.webp" alt="REMERA STREET CULTURE vista 4" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/marron-4-240.webp 240w, imgremeras/marron-4-640.webp 640w, imgremeras/marron-4.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/marron-5.webp" alt="REMERA STREET CULTURE vista 5" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/marron-5-240.webp 240w, imgremeras/marron-5-640.webp 640w, imgremeras/marron-5.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/marron-6.webp" alt="REMERA STREET CULTURE vista 6" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/marron-6-240.webp 240w, imgremeras/marron-6-640.webp 640w, imgremeras/marron-6.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
         </div>
@@ -295,12 +301,12 @@
       <a href="remera-street-culture-negra.html" class="group catalog-card">
         <div class="relative">
           <div class="catalog-card__media">
-            <img src="imgremeras/negro-1.png" alt="REMERA STREET CULTURE" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/negro-1.png" data-img-lifestyle="imgremeras/negro-3.png" loading="lazy" decoding="async">
-            <img src="imgremeras/negro-2.png" alt="REMERA STREET CULTURE vista 2" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/negro-3.png" alt="REMERA STREET CULTURE vista 3" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/negro-4.png" alt="REMERA STREET CULTURE vista 4" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/negro-5.png" alt="REMERA STREET CULTURE vista 5" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/negro-6.png" alt="REMERA STREET CULTURE vista 6" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/negro-1.webp" alt="REMERA STREET CULTURE" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/negro-1.webp" data-img-lifestyle="imgremeras/negro-3.webp" loading="lazy" decoding="async" srcset="imgremeras/negro-1-240.webp 240w, imgremeras/negro-1-640.webp 640w, imgremeras/negro-1.webp 1135w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgremeras/negro-1-240.webp 240w, imgremeras/negro-1-640.webp 640w, imgremeras/negro-1.webp 1135w" data-img-lifestyle-srcset="imgremeras/negro-3-240.webp 240w, imgremeras/negro-3-640.webp 640w, imgremeras/negro-3.webp 1081w">
+            <img src="imgremeras/negro-2.webp" alt="REMERA STREET CULTURE vista 2" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/negro-2-240.webp 240w, imgremeras/negro-2-640.webp 640w, imgremeras/negro-2.webp 1060w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/negro-3.webp" alt="REMERA STREET CULTURE vista 3" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/negro-3-240.webp 240w, imgremeras/negro-3-640.webp 640w, imgremeras/negro-3.webp 1081w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/negro-4.webp" alt="REMERA STREET CULTURE vista 4" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/negro-4-240.webp 240w, imgremeras/negro-4-640.webp 640w, imgremeras/negro-4.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/negro-5.webp" alt="REMERA STREET CULTURE vista 5" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/negro-5-240.webp 240w, imgremeras/negro-5-640.webp 640w, imgremeras/negro-5.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/negro-6.webp" alt="REMERA STREET CULTURE vista 6" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/negro-6-240.webp 240w, imgremeras/negro-6-640.webp 640w, imgremeras/negro-6.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
         </div>
@@ -312,12 +318,12 @@
       <a href="remera-your-fn-beige.html" class="group catalog-card">
         <div class="relative">
           <div class="catalog-card__media">
-            <img src="imgremeras/beige-1.png" alt="REMERA YOUR FEEL" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/beige-1.png" data-img-lifestyle="imgremeras/beige-3.png" loading="lazy" decoding="async">
-            <img src="imgremeras/beige-2.png" alt="REMERA YOUR FEEL vista 2" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/beige-3.png" alt="REMERA YOUR FEEL vista 3" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/beige-4.png" alt="REMERA YOUR FEEL vista 4" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/beige-5.png" alt="REMERA YOUR FEEL vista 5" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/beige-6.png" alt="REMERA YOUR FEEL vista 6" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/beige-1.webp" alt="REMERA YOUR FEEL" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/beige-1.webp" data-img-lifestyle="imgremeras/beige-3.webp" loading="lazy" decoding="async" srcset="imgremeras/beige-1-240.webp 240w, imgremeras/beige-1-640.webp 640w, imgremeras/beige-1.webp 1100w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgremeras/beige-1-240.webp 240w, imgremeras/beige-1-640.webp 640w, imgremeras/beige-1.webp 1100w" data-img-lifestyle-srcset="imgremeras/beige-3-240.webp 240w, imgremeras/beige-3-640.webp 640w, imgremeras/beige-3.webp 1254w">
+            <img src="imgremeras/beige-2.webp" alt="REMERA YOUR FEEL vista 2" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/beige-2-240.webp 240w, imgremeras/beige-2-640.webp 640w, imgremeras/beige-2.webp 959w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/beige-3.webp" alt="REMERA YOUR FEEL vista 3" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/beige-3-240.webp 240w, imgremeras/beige-3-640.webp 640w, imgremeras/beige-3.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/beige-4.webp" alt="REMERA YOUR FEEL vista 4" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/beige-4-240.webp 240w, imgremeras/beige-4-640.webp 640w, imgremeras/beige-4.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/beige-5.webp" alt="REMERA YOUR FEEL vista 5" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/beige-5-240.webp 240w, imgremeras/beige-5-640.webp 640w, imgremeras/beige-5.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/beige-6.webp" alt="REMERA YOUR FEEL vista 6" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/beige-6-240.webp 240w, imgremeras/beige-6-640.webp 640w, imgremeras/beige-6.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
         </div>
@@ -329,12 +335,12 @@
       <a href="remera-your-fn-blanca.html" class="group catalog-card">
         <div class="relative">
           <div class="catalog-card__media">
-            <img src="imgremeras/blanco-1.png" alt="REMERA YOUR FEEL" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/blanco-1.png" data-img-lifestyle="imgremeras/blanco-3.png" loading="lazy" decoding="async">
-            <img src="imgremeras/blanco-2.png" alt="REMERA YOUR FEEL vista 2" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/blanco-3.png" alt="REMERA YOUR FEEL vista 3" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/blanco-4.png" alt="REMERA YOUR FEEL vista 4" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/blanco-5.png" alt="REMERA YOUR FEEL vista 5" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/blanco-6.png" alt="REMERA YOUR FEEL vista 6" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/blanco-1.webp" alt="REMERA YOUR FEEL" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/blanco-1.webp" data-img-lifestyle="imgremeras/blanco-3.webp" loading="lazy" decoding="async" srcset="imgremeras/blanco-1-240.webp 240w, imgremeras/blanco-1-640.webp 640w, imgremeras/blanco-1.webp 1006w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgremeras/blanco-1-240.webp 240w, imgremeras/blanco-1-640.webp 640w, imgremeras/blanco-1.webp 1006w" data-img-lifestyle-srcset="imgremeras/blanco-3-240.webp 240w, imgremeras/blanco-3-640.webp 640w, imgremeras/blanco-3.webp 1254w">
+            <img src="imgremeras/blanco-2.webp" alt="REMERA YOUR FEEL vista 2" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/blanco-2-240.webp 240w, imgremeras/blanco-2-640.webp 640w, imgremeras/blanco-2.webp 1047w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/blanco-3.webp" alt="REMERA YOUR FEEL vista 3" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/blanco-3-240.webp 240w, imgremeras/blanco-3-640.webp 640w, imgremeras/blanco-3.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/blanco-4.webp" alt="REMERA YOUR FEEL vista 4" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/blanco-4-240.webp 240w, imgremeras/blanco-4-640.webp 640w, imgremeras/blanco-4.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/blanco-5.webp" alt="REMERA YOUR FEEL vista 5" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/blanco-5-240.webp 240w, imgremeras/blanco-5-640.webp 640w, imgremeras/blanco-5.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/blanco-6.webp" alt="REMERA YOUR FEEL vista 6" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/blanco-6-240.webp 240w, imgremeras/blanco-6-640.webp 640w, imgremeras/blanco-6.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
         </div>
@@ -346,12 +352,12 @@
       <a href="remera-your-fn-gris.html" class="group catalog-card">
         <div class="relative">
           <div class="catalog-card__media">
-            <img src="imgremeras/gris-1.png" alt="REMERA WEAR SHINE REPEAT" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/gris-1.png" data-img-lifestyle="imgremeras/gris-3.png" loading="lazy" decoding="async">
-            <img src="imgremeras/gris-2.png" alt="REMERA WEAR SHINE REPEAT vista 2" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/gris-3.png" alt="REMERA WEAR SHINE REPEAT vista 3" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/gris-4.png" alt="REMERA WEAR SHINE REPEAT vista 4" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/gris-5.png" alt="REMERA WEAR SHINE REPEAT vista 5" class="w-full h-full object-cover" loading="lazy" decoding="async">
-            <img src="imgremeras/gris-6.png" alt="REMERA WEAR SHINE REPEAT vista 6" class="w-full h-full object-cover" loading="lazy" decoding="async">
+            <img src="imgremeras/gris-1.webp" alt="REMERA WEAR SHINE REPEAT" class="w-full h-full object-cover" data-product-main data-img-product="imgremeras/gris-1.webp" data-img-lifestyle="imgremeras/gris-3.webp" loading="lazy" decoding="async" srcset="imgremeras/gris-1-240.webp 240w, imgremeras/gris-1-640.webp 640w, imgremeras/gris-1.webp 1146w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw" data-img-product-srcset="imgremeras/gris-1-240.webp 240w, imgremeras/gris-1-640.webp 640w, imgremeras/gris-1.webp 1146w" data-img-lifestyle-srcset="imgremeras/gris-3-240.webp 240w, imgremeras/gris-3-640.webp 640w, imgremeras/gris-3.webp 1254w">
+            <img src="imgremeras/gris-2.webp" alt="REMERA WEAR SHINE REPEAT vista 2" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/gris-2-240.webp 240w, imgremeras/gris-2-640.webp 640w, imgremeras/gris-2.webp 1110w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/gris-3.webp" alt="REMERA WEAR SHINE REPEAT vista 3" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/gris-3-240.webp 240w, imgremeras/gris-3-640.webp 640w, imgremeras/gris-3.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/gris-4.webp" alt="REMERA WEAR SHINE REPEAT vista 4" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/gris-4-240.webp 240w, imgremeras/gris-4-640.webp 640w, imgremeras/gris-4.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/gris-5.webp" alt="REMERA WEAR SHINE REPEAT vista 5" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/gris-5-240.webp 240w, imgremeras/gris-5-640.webp 640w, imgremeras/gris-5.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
+            <img src="imgremeras/gris-6.webp" alt="REMERA WEAR SHINE REPEAT vista 6" class="w-full h-full object-cover" loading="lazy" decoding="async" srcset="imgremeras/gris-6-240.webp 240w, imgremeras/gris-6-640.webp 640w, imgremeras/gris-6.webp 1254w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
           </div>
           <button type="button" class="quick-add-btn" aria-label="Agregar al carrito"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
         </div>
@@ -400,30 +406,5 @@
     </div>
   </footer>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const brandLoader = document.querySelector('.brand-loader');
-      if (!sessionStorage.getItem('brand-loader-shown')) {
-        window.setTimeout(() => {
-          document.body.classList.add('page-loaded');
-          document.body.classList.remove('is-loading');
-          window.setTimeout(() => {
-            brandLoader?.remove();
-            sessionStorage.setItem('brand-loader-shown', 'true');
-          }, 560);
-        }, 2000);
-      } else {
-        brandLoader?.remove();
-        document.body.classList.add('page-loaded');
-        document.body.classList.remove('is-loading');
-      }
-    });
-  </script>
-  <script src="js/mobile-menu.js"></script>
-  <script src="js/footer-accordion.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/quick-add.js"></script>
-  <script src="js/catalog-view.js"></script>
-  <script src="js/reviews-chat.js"></script>
 </body>
 </html>

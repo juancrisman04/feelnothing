@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const whatsappUrl = 'https://wa.me/5493413045521';
   document.body.insertAdjacentHTML('beforeend', `
     <button type="button" class="review-tab" data-review-open aria-label="Leer y dejar opiniones de Feel Nothing">
-      <img src="img/feel-nothing-reviews-cropped.png" alt="Reviews · Feel Nothing">
+      <img src="img/feel-nothing-reviews-cropped.webp" alt="Reviews · Feel Nothing">
     </button>
     <div class="review-overlay" data-review-overlay></div>
     <section class="reviews-dialog" data-reviews-dialog role="dialog" aria-modal="true" aria-label="Opiniones" aria-hidden="true">
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </section>
 
     <button type="button" class="chat-launcher" data-chat-open aria-label="Abrir chat de Feel Nothing">
-      <img src="img/feel-nothing-chat.png" alt="" aria-hidden="true">
+      <img src="img/feel-nothing-chat.webp" alt="" aria-hidden="true">
     </button>
     <div class="chat-backdrop" data-chat-backdrop aria-hidden="true"></div>
     <section class="chat-panel" data-chat-panel aria-label="Chat de Feel Nothing" aria-hidden="true">

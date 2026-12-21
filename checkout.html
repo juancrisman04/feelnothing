@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Checkout | Feel Nothing</title>
   <link rel="stylesheet" href="css/main.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <script defer src="js/page-loader.js"></script>
+  <script defer src="js/checkout.js"></script>
 </head>
-<body class="checkout-page">
+<body class="checkout-page" data-cart-transition>
   <main class="checkout-page__frame" aria-labelledby="checkout-title">
     <section class="checkout-full" data-checkout-root>
       <header class="checkout-full__brand">
@@ -120,32 +119,5 @@
     </section>
   </main>
 
-  <script>
-    // Si viene del carrito, mostrar el loader de transicion
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('from') === 'cart') {
-      document.body.insertAdjacentHTML('afterbegin', `
-        <div class="brand-loader" aria-label="Cargando FEEL NOTHING" role="status">
-          <div class="brand-loader__mark">
-            <img src="img/logo.png" alt="FEEL NOTHING" class="brand-loader__logo">
-          </div>
-          <span class="brand-loader__line" aria-hidden="true"></span>
-        </div>
-      `);
-      document.body.classList.add('is-loading');
-      
-      window.addEventListener('load', () => {
-        const brandLoader = document.querySelector('.brand-loader');
-        window.setTimeout(() => {
-          document.body.classList.add('page-loaded');
-          document.body.classList.remove('is-loading');
-          window.setTimeout(() => {
-            brandLoader?.remove();
-          }, 560);
-        }, 1000);
-      });
-    }
-  </script>
-  <script src="js/checkout.js"></script>
 </body>
 </html>

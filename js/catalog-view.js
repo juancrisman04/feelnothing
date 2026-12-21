@@ -43,11 +43,12 @@ if (typeTriggers.length) {
       const productSrc = img.dataset.imgProduct;
       const lifestyleSrc = img.dataset.imgLifestyle;
       
-      if (type === "product" && productSrc) {
-        img.src = productSrc;
-      } else if (type === "lifestyle" && lifestyleSrc) {
-        img.src = lifestyleSrc;
-      }
+      const nextSrc = type === "product" ? productSrc : lifestyleSrc;
+      const nextSrcset = type === "product" ? img.dataset.imgProductSrcset : img.dataset.imgLifestyleSrcset;
+      if (!nextSrc) return;
+      if (nextSrcset && img.getAttribute("srcset") !== nextSrcset) img.setAttribute("srcset", nextSrcset);
+      else if (!nextSrcset) img.removeAttribute("srcset");
+      if (img.getAttribute("src") !== nextSrc) img.setAttribute("src", nextSrc);
     });
 
     resetCatalogCardMedia();

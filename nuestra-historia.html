@@ -9,10 +9,12 @@
   <link rel="stylesheet" href="css/header-hero.css">
   <link rel="stylesheet" href="css/reviews-chat.css">
   <link rel="stylesheet" href="css/story.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <script defer src="js/mobile-menu.js"></script>
+  <script defer src="js/footer-accordion.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/quick-add.js"></script>
+  <script defer src="js/reviews-chat.js"></script>
 </head>
 <body class="light-theme antialiased story-page">
   <nav class="site-header fixed z-50 left-1/2 -translate-x-1/2" aria-label="Navegación principal">
@@ -65,7 +67,7 @@
 
   <main>
     <section class="story-hero" aria-labelledby="story-title">
-      <img class="story-hero__image" src="img/foto hero.png" alt="Prenda Feel Nothing preparada para una sesión de fotos" fetchpriority="high">
+      <img class="story-hero__image" src="img/foto hero.webp" alt="Prenda Feel Nothing preparada para una sesión de fotos" fetchpriority="high" srcset="img/foto%20hero-240.webp 240w, img/foto%20hero-640.webp 640w, img/foto%20hero.webp 1080w" sizes="100vw">
       <div class="story-hero__content">
         <p class="story-hero__eyebrow">FEEL NOTHING · NUESTRA HISTORIA</p>
         <h1 id="story-title">Vestir lo que somos.</h1>
@@ -107,10 +109,5 @@
     </div>
   </footer>
 
-  <script src="js/mobile-menu.js"></script>
-  <script src="js/footer-accordion.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/quick-add.js"></script>
-  <script src="js/reviews-chat.js"></script>
 </body>
 </html>

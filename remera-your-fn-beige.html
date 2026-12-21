@@ -7,10 +7,12 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/header-hero.css">
   <link rel="stylesheet" href="css/reviews-chat.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <script defer src="js/mobile-menu.js"></script>
+  <script defer src="js/footer-accordion.js"></script>
+  <script defer src="js/product-detail.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/reviews-chat.js"></script>
 </head>
 <body class="product-detail-body remera-detail-page antialiased">
   <!-- HEADER -->
@@ -96,18 +98,18 @@
       <div class="product-detail-gallery" data-product-gallery>
         <div class="product-detail-gallery-shell">
         <div class="product-detail-thumbs">
-          <button type="button" class="product-detail-thumb is-active" data-product-thumb data-image="imgremeras/beige-1.png" data-alt="REMERA YOUR FEEL 1"><img src="imgremeras/beige-1.png" alt="Miniatura 1" loading="lazy" decoding="async"></button>
-          <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgremeras/beige-2.png" data-alt="REMERA YOUR FEEL 2"><img src="imgremeras/beige-2.png" alt="Miniatura 2" loading="lazy" decoding="async"></button>
-          <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgremeras/beige-3.png" data-alt="REMERA YOUR FEEL 3"><img src="imgremeras/beige-3.png" alt="Miniatura 3" loading="lazy" decoding="async"></button>
-          <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgremeras/beige-4.png" data-alt="REMERA YOUR FEEL 4"><img src="imgremeras/beige-4.png" alt="Miniatura 4" loading="lazy" decoding="async"></button>
-          <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgremeras/beige-5.png" data-alt="REMERA YOUR FEEL 5"><img src="imgremeras/beige-5.png" alt="Miniatura 5" loading="lazy" decoding="async"></button>
+          <button type="button" class="product-detail-thumb is-active" data-product-thumb data-image="imgremeras/beige-1.webp" data-alt="REMERA YOUR FEEL 1"><img src="imgremeras/beige-1.webp" alt="Miniatura 1" loading="lazy" decoding="async" srcset="imgremeras/beige-1-240.webp 240w, imgremeras/beige-1-640.webp 640w, imgremeras/beige-1.webp 1100w" sizes="80px"></button>
+          <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgremeras/beige-2.webp" data-alt="REMERA YOUR FEEL 2"><img src="imgremeras/beige-2.webp" alt="Miniatura 2" loading="lazy" decoding="async" srcset="imgremeras/beige-2-240.webp 240w, imgremeras/beige-2-640.webp 640w, imgremeras/beige-2.webp 959w" sizes="80px"></button>
+          <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgremeras/beige-3.webp" data-alt="REMERA YOUR FEEL 3"><img src="imgremeras/beige-3.webp" alt="Miniatura 3" loading="lazy" decoding="async" srcset="imgremeras/beige-3-240.webp 240w, imgremeras/beige-3-640.webp 640w, imgremeras/beige-3.webp 1254w" sizes="80px"></button>
+          <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgremeras/beige-4.webp" data-alt="REMERA YOUR FEEL 4"><img src="imgremeras/beige-4.webp" alt="Miniatura 4" loading="lazy" decoding="async" srcset="imgremeras/beige-4-240.webp 240w, imgremeras/beige-4-640.webp 640w, imgremeras/beige-4.webp 1254w" sizes="80px"></button>
+          <button type="button" class="product-detail-thumb" data-product-thumb data-image="imgremeras/beige-5.webp" data-alt="REMERA YOUR FEEL 5"><img src="imgremeras/beige-5.webp" alt="Miniatura 5" loading="lazy" decoding="async" srcset="imgremeras/beige-5-240.webp 240w, imgremeras/beige-5-640.webp 640w, imgremeras/beige-5.webp 1254w" sizes="80px"></button>
         </div>
         <div class="product-detail-stage" data-product-stage>
-          <img src="imgremeras/beige-1.png" alt="REMERA YOUR FEEL 1" data-product-main loading="lazy" decoding="async">
-          <img src="imgremeras/beige-2.png" alt="REMERA YOUR FEEL 2" loading="lazy" decoding="async">
-          <img src="imgremeras/beige-3.png" alt="REMERA YOUR FEEL 3" loading="lazy" decoding="async">
-          <img src="imgremeras/beige-4.png" alt="REMERA YOUR FEEL 4" loading="lazy" decoding="async">
-          <img src="imgremeras/beige-5.png" alt="REMERA YOUR FEEL 5" loading="lazy" decoding="async">
+          <img src="imgremeras/beige-1.webp" alt="REMERA YOUR FEEL 1" data-product-main loading="eager" decoding="async" srcset="imgremeras/beige-1-240.webp 240w, imgremeras/beige-1-640.webp 640w, imgremeras/beige-1.webp 1100w" sizes="(max-width: 767px) 100vw, 55vw" fetchpriority="high">
+          <img src="imgremeras/beige-2.webp" alt="REMERA YOUR FEEL 2" loading="lazy" decoding="async" srcset="imgremeras/beige-2-240.webp 240w, imgremeras/beige-2-640.webp 640w, imgremeras/beige-2.webp 959w" sizes="(max-width: 767px) 100vw, 55vw">
+          <img src="imgremeras/beige-3.webp" alt="REMERA YOUR FEEL 3" loading="lazy" decoding="async" srcset="imgremeras/beige-3-240.webp 240w, imgremeras/beige-3-640.webp 640w, imgremeras/beige-3.webp 1254w" sizes="(max-width: 767px) 100vw, 55vw">
+          <img src="imgremeras/beige-4.webp" alt="REMERA YOUR FEEL 4" loading="lazy" decoding="async" srcset="imgremeras/beige-4-240.webp 240w, imgremeras/beige-4-640.webp 640w, imgremeras/beige-4.webp 1254w" sizes="(max-width: 767px) 100vw, 55vw">
+          <img src="imgremeras/beige-5.webp" alt="REMERA YOUR FEEL 5" loading="lazy" decoding="async" srcset="imgremeras/beige-5-240.webp 240w, imgremeras/beige-5-640.webp 640w, imgremeras/beige-5.webp 1254w" sizes="(max-width: 767px) 100vw, 55vw">
         </div>
         </div>
       </div>
@@ -121,10 +123,10 @@
           <div class="product-detail-label-row"><span class="product-detail-label">Color</span></div>
           <div class="product-detail-color-list">
             <a href="remera-your-fn-beige.html" class="product-detail-color-option is-active" aria-label="Color beige" title="Beige">
-              <img src="imgremeras/beige-1.png" alt="REMERA YOUR FEEL" loading="lazy" decoding="async">
+              <img src="imgremeras/beige-1.webp" alt="REMERA YOUR FEEL" loading="lazy" decoding="async" srcset="imgremeras/beige-1-240.webp 240w, imgremeras/beige-1-640.webp 640w, imgremeras/beige-1.webp 1100w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </a>
             <a href="remera-your-fn-blanca.html" class="product-detail-color-option" aria-label="Color blanca" title="Blanca">
-              <img src="imgremeras/blanco-1.png" alt="REMERA YOUR FEEL" loading="lazy" decoding="async">
+              <img src="imgremeras/blanco-1.webp" alt="REMERA YOUR FEEL" loading="lazy" decoding="async" srcset="imgremeras/blanco-1-240.webp 240w, imgremeras/blanco-1-640.webp 640w, imgremeras/blanco-1.webp 1006w" sizes="(max-width: 600px) 46vw, (max-width: 1024px) 31vw, 25vw">
             </a>
           </div>
         </div>
@@ -178,10 +180,5 @@
       <div class="brand-footer__wordmark" aria-hidden="true">FEELNOTHING</div>
     </div>
   </footer>
-  <script src="js/mobile-menu.js"></script>
-  <script src="js/footer-accordion.js"></script>
-  <script src="js/product-detail.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/reviews-chat.js"></script>
 </body>
 </html>

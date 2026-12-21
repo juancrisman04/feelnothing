@@ -7,8 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     nav.dataset.mobileMenuReady = 'true';
     let gender = 'hombre';
+    let rendered = false;
 
     const renderMenu = () => {
+      rendered = true;
       const categoryArea = gender === 'mujer'
         ? '<div class="menu-coming-soon" role="status">PRÓXIMAMENTE</div>'
         : `
@@ -37,11 +39,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <div class="menu-editorial-grid" aria-label="Explorar Feel Nothing">
             <a href="remeras.html" class="menu-editorial-card">
-              <img src="img/catalogo remeras.png" alt="Colección de remeras Feel Nothing">
+              <img src="img/catalogo remeras-640.webp" alt="Colección de remeras Feel Nothing" loading="lazy" decoding="async">
               <span>Streetwear esencial</span>
             </a>
             <a href="buzos.html" class="menu-editorial-card">
-              <img src="img/catalogo buzos.png" alt="Colección de buzos Feel Nothing">
+              <img src="img/catalogo buzos-640.webp" alt="Colección de buzos Feel Nothing" loading="lazy" decoding="async">
               <span>La colección</span>
             </a>
           </div>
@@ -63,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const openMenu = () => {
+      if (!rendered) renderMenu();
       menu.classList.add('is-open');
       backdrop.classList.add('is-open');
       toggle.classList.add('is-open');
@@ -80,7 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
       menu.setAttribute('aria-hidden', 'true');
     };
 
-    renderMenu();
     toggle.addEventListener('click', () => menu.classList.contains('is-open') ? closeMenu() : openMenu());
     backdrop.addEventListener('click', closeMenu);
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });

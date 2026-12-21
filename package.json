@@ -4,7 +4,11 @@
   "description": "Sitio web de Feel Nothing.",
   "main": "index.html",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "optimize:images": "node scripts/optimize-images.cjs --rewrite"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6"
   },
   "author": "",
   "license": "MIT"
