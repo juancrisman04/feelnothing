@@ -1,6 +1,7 @@
 const SUPABASE_URL = (process.env.SUPABASE_REVIEWS_URL || process.env.SUPABASE_URL || '').replace(/\/rest\/v1\/?$/i, '').replace(/\/$/, '');
 const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const SUPABASE_REVIEWS_TABLE = process.env.SUPABASE_REVIEWS_TABLE || 'reviews';
+const { checkRateLimit, isSameOriginRequest, rateLimitResponse, validateJsonRequest } = require('../lib/request-security');
 
 const sendJson = (res, status, payload) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -9,11 +10,15 @@ const sendJson = (res, status, payload) => {
 };
 
 const parseBody = async (req) => {
+  if (Buffer.isBuffer(req.body)) return JSON.parse(req.body.toString('utf8') || '{}');
   if (req.body && typeof req.body === 'object') return req.body;
   if (typeof req.body === 'string') return JSON.parse(req.body || '{}');
 
   let body = '';
-  for await (const chunk of req) body += chunk;
+  for await (const chunk of req) {
+    body += chunk;
+    if (Buffer.byteLength(body, 'utf8') > 12_000) throw new Error('La opinión es demasiado grande.');
+  }
   return JSON.parse(body || '{}');
 };
 
@@ -55,6 +60,19 @@ module.exports = async (req, res) => {
     return sendJson(res, 503, { ok: false, error: 'El servicio de opiniones no está configurado en el servidor.' });
   }
 
+  const requestLimit = checkRateLimit(req, {
+    scope: req.method === 'POST' ? 'review-create' : 'review-read',
+    limit: req.method === 'POST' ? 5 : 60,
+    windowMs: req.method === 'POST' ? 60 * 60_000 : 60_000,
+    secret: SUPABASE_SECRET_KEY
+  });
+  if (!requestLimit.allowed) return rateLimitResponse(res, requestLimit.retryAfter);
+  if (req.method === 'POST') {
+    if (!isSameOriginRequest(req)) return sendJson(res, 403, { ok: false, error: 'No se pudo validar el origen de la solicitud.' });
+    const requestError = validateJsonRequest(req, 12_000);
+    if (requestError) return sendJson(res, requestError.status, { ok: false, error: requestError.error });
+  }
+
   const table = encodeURIComponent(SUPABASE_REVIEWS_TABLE);
   const endpoint = `${SUPABASE_URL}/rest/v1/${table}`;
   const headers = {
@@ -69,7 +87,7 @@ module.exports = async (req, res) => {
     if (req.method === 'GET') {
       const response = await fetch(`${endpoint}?select=id,first_name,last_name,rating,comment,created_at&order=created_at.desc`, { headers });
       if (!response.ok) {
-        console.error('Supabase reviews GET failed:', response.status, await response.text());
+        console.error('Supabase reviews GET failed:', response.status);
         return sendJson(res, 502, { ok: false, error: 'No se pudieron cargar las opiniones.' });
       }
       const rows = await response.json();
@@ -93,7 +111,7 @@ module.exports = async (req, res) => {
       body: JSON.stringify(review)
     });
     if (!response.ok) {
-      console.error('Supabase reviews POST failed:', response.status, await response.text());
+      console.error('Supabase reviews POST failed:', response.status);
       return sendJson(res, 502, { ok: false, error: 'No se pudo guardar la opinión.' });
     }
 

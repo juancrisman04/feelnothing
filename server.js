@@ -4,6 +4,7 @@ const fs = require('fs/promises');
 const path = require('path');
 const zlib = require('zlib');
 const { promisify } = require('util');
+const { checkRateLimit, isSameOriginRequest, setSecurityHeaders, validateJsonRequest } = require('./lib/request-security');
 
 const loadEnv = () => {
   try {
@@ -58,17 +59,20 @@ const mimeTypes = {
   '.mp4': 'video/mp4'
 };
 
-const readBody = (req) =>
+const readBody = (req, maxBytes = 1_000_000) =>
   new Promise((resolve, reject) => {
     let body = '';
+    let tooLarge = false;
     req.on('data', (chunk) => {
-      body += chunk;
-      if (body.length > 1_000_000) {
-        req.destroy();
-        reject(new Error('Payload too large'));
+      if (tooLarge) return;
+      if (Buffer.byteLength(body, 'utf8') + chunk.length > maxBytes) {
+        tooLarge = true;
+        body = '';
+        return;
       }
+      body += chunk.toString('utf8');
     });
-    req.on('end', () => resolve(body));
+    req.on('end', () => (tooLarge ? reject(new Error('La opinión es demasiado grande.')) : resolve(body)));
     req.on('error', reject);
   });
 
@@ -118,6 +122,17 @@ const validateReview = (review) => {
 
 const handleReviews = async (req, res) => {
   if (req.method === 'GET') {
+    const requestLimit = checkRateLimit(req, {
+      scope: 'local-review-read',
+      limit: 60,
+      windowMs: 60_000,
+      secret: process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
+    });
+    if (!requestLimit.allowed) {
+      res.setHeader('Retry-After', String(requestLimit.retryAfter));
+      sendJson(res, 429, { ok: false, error: 'Demasiados intentos. Esperá un momento y volvé a intentar.' });
+      return;
+    }
     const reviews = await readReviews();
     sendJson(res, 200, { ok: true, reviews });
     return;
@@ -129,7 +144,27 @@ const handleReviews = async (req, res) => {
   }
 
   try {
-    const body = await readBody(req);
+    const requestLimit = checkRateLimit(req, {
+      scope: 'local-review-create',
+      limit: 5,
+      windowMs: 60 * 60_000,
+      secret: process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
+    });
+    if (!requestLimit.allowed) {
+      res.setHeader('Retry-After', String(requestLimit.retryAfter));
+      sendJson(res, 429, { ok: false, error: 'Demasiados intentos. Esperá un momento y volvé a intentar.' });
+      return;
+    }
+    if (!isSameOriginRequest(req)) {
+      sendJson(res, 403, { ok: false, error: 'No se pudo validar el origen de la solicitud.' });
+      return;
+    }
+    const requestError = validateJsonRequest(req, 12_000);
+    if (requestError) {
+      sendJson(res, requestError.status, { ok: false, error: requestError.error });
+      return;
+    }
+    const body = await readBody(req, 12_000);
     const incomingReview = JSON.parse(body || '{}');
     const validationError = validateReview(incomingReview);
     if (validationError) {
@@ -292,7 +327,15 @@ const invokeApiRoute = async (handler, req, res) => {
 };
 
 const server = http.createServer(async (req, res) => {
-  const pathname = new URL(req.url, 'http://localhost').pathname;
+  setSecurityHeaders(res);
+  let pathname;
+  try {
+    pathname = new URL(req.url || '/', 'http://localhost').pathname;
+  } catch (error) {
+    res.writeHead(400);
+    res.end('Bad request');
+    return;
+  }
 
   if (pathname === '/api/orders') {
     await invokeApiRoute(require('./api/orders'), req, res);

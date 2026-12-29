@@ -44,7 +44,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const readCheckout = () => {
     try {
-      const parsed = JSON.parse(localStorage.getItem(CHECKOUT_STORAGE_KEY) || '{}');
+      let serialized = sessionStorage.getItem(CHECKOUT_STORAGE_KEY);
+      if (!serialized) {
+        serialized = localStorage.getItem(CHECKOUT_STORAGE_KEY);
+        if (serialized) {
+          sessionStorage.setItem(CHECKOUT_STORAGE_KEY, serialized);
+          localStorage.removeItem(CHECKOUT_STORAGE_KEY);
+        }
+      }
+      const parsed = JSON.parse(serialized || '{}');
       return parsed && typeof parsed === 'object' ? parsed : {};
     } catch (error) {
       return {};
@@ -52,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const writeCheckout = (data) => {
-    localStorage.setItem(CHECKOUT_STORAGE_KEY, JSON.stringify(data));
+    sessionStorage.setItem(CHECKOUT_STORAGE_KEY, JSON.stringify(data));
   };
 
   const writeCart = (cart) => {

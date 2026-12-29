@@ -20,18 +20,29 @@ document.addEventListener('DOMContentLoaded', () => {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-  const readJson = (key, fallback) => {
+  const readJson = (key, fallback, storage = localStorage) => {
     try {
-      const parsed = JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback));
+      const parsed = JSON.parse(storage.getItem(key) || JSON.stringify(fallback));
       return parsed && typeof parsed === 'object' ? parsed : fallback;
     } catch (error) {
       return fallback;
     }
   };
 
-  const rawCart = readJson(CART_STORAGE_KEY, []);
+  try {
+    if (!sessionStorage.getItem(CHECKOUT_STORAGE_KEY)) {
+      const legacyCheckout = localStorage.getItem(CHECKOUT_STORAGE_KEY);
+      if (legacyCheckout) sessionStorage.setItem(CHECKOUT_STORAGE_KEY, legacyCheckout);
+    }
+    localStorage.removeItem(CHECKOUT_STORAGE_KEY);
+    localStorage.removeItem(PAYMENT_ATTEMPT_KEY);
+  } catch (error) {
+    // Storage can be unavailable in restricted browser contexts.
+  }
+
+  const rawCart = readJson(CART_STORAGE_KEY, [], localStorage);
   const cart = (Array.isArray(rawCart) ? rawCart : []).filter((item) => item && item.url && item.size && Number.isInteger(Number(item.quantity)) && Number(item.quantity) > 0);
-  const checkout = readJson(CHECKOUT_STORAGE_KEY, {});
+  const checkout = readJson(CHECKOUT_STORAGE_KEY, {}, sessionStorage);
   const customer = checkout.customer ? {
     email: normalizeWhitespace(checkout.customer.email).toLowerCase(),
     firstName: normalizeWhitespace(checkout.customer.firstName),
@@ -126,9 +137,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const savedAttempt = readJson(PAYMENT_ATTEMPT_KEY, null);
     if (savedAttempt?.id && savedAttempt.fingerprint === fingerprint) return savedAttempt.id;
 
-    const uuid = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+    let uuid = window.crypto?.randomUUID?.();
+    if (!uuid && window.crypto?.getRandomValues) {
+      const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+      bytes[6] = (bytes[6] & 0x0f) | 0x40;
+      bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+      uuid = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    }
+    if (!uuid) throw new Error('No se pudo preparar el intento de pago de forma segura. Actualizá la página e intentá de nuevo.');
     const id = `FN-${uuid}`;
-    localStorage.setItem(PAYMENT_ATTEMPT_KEY, JSON.stringify({ id, fingerprint }));
+    sessionStorage.setItem(PAYMENT_ATTEMPT_KEY, JSON.stringify({ id, fingerprint }));
     return id;
   };
 
@@ -170,8 +189,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (result.paid) {
         localStorage.removeItem(CART_STORAGE_KEY);
-        localStorage.removeItem(CHECKOUT_STORAGE_KEY);
-        localStorage.removeItem(PAYMENT_ATTEMPT_KEY);
+        sessionStorage.removeItem(CHECKOUT_STORAGE_KEY);
+        sessionStorage.removeItem(PAYMENT_ATTEMPT_KEY);
         setStatus(`Pago confirmado. Gracias por tu compra, pedido ${result.orderId}.`, 'success');
         setButton('Pago confirmado', true);
         return;
@@ -179,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const finalFailure = ['failed', 'canceled', 'cancelled', 'expired', 'amount_mismatch', 'refunded'].includes(String(result.paymentStatus || '').toLowerCase());
       if (finalFailure) {
-        localStorage.removeItem(PAYMENT_ATTEMPT_KEY);
+        sessionStorage.removeItem(PAYMENT_ATTEMPT_KEY);
         setStatus('El pago no se completó. Tu carrito sigue guardado y podés volver a intentarlo.', 'error');
         setButton('Intentar nuevamente', !cart.length || !customer, startPayment);
         return;
@@ -212,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-payment-back]').forEach((button) => {
     button.addEventListener('click', () => {
-      localStorage.removeItem(PAYMENT_ATTEMPT_KEY);
+      sessionStorage.removeItem(PAYMENT_ATTEMPT_KEY);
       window.location.href = 'checkout.html';
     });
   });

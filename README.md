@@ -32,6 +32,15 @@ Ejecutá `supabase/mercadopago-orders.sql` una vez en el SQL Editor de Supabase 
 
 En Mercado Pago, configurá un Webhook para el evento **Order** con la URL pública `https://tu-dominio.com/api/mercadopago/webhook`. Copiá la firma secreta que genera Mercado Pago a `MP_WEBHOOK_SECRET`. Cargá `PUBLIC_SITE_URL`, `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`, `SUPABASE_URL` y `SUPABASE_SECRET_KEY` en las variables de entorno de Vercel y redeployá.
 
+## Seguridad
+
+- Los archivos `.env` y `.env.*` se excluyen de Git y Vercel; solo `.env.example` se versiona. Nunca pegues claves privadas en el código ni en el chat.
+- `SUPABASE_SECRET_KEY`, `MP_ACCESS_TOKEN` y `MP_WEBHOOK_SECRET` se usan únicamente en funciones de servidor. Las tablas `orders` y `reviews` tienen RLS y no otorgan acceso a `anon` ni `authenticated`.
+- El formulario de compra guarda los datos del cliente en `sessionStorage` para borrarlos al cerrar la pestaña; no los conserva en el almacenamiento permanente del navegador.
+- Las APIs aceptan JSON acotado, validan el origen para operaciones del navegador y aplican límites por dirección IP por instancia. Mercado Pago verifica la firma del webhook antes de consultar o actualizar una orden.
+- Vercel aplica cabeceras contra MIME sniffing, iframes, envío de referrer y permisos de dispositivos. El límite en memoria es una defensa adicional por instancia; para un límite compartido entre regiones, configurá una regla de Rate Limit en Vercel Firewall para `/api/orders` y `/api/reviews`. Dejá `/api/mercadopago/webhook` fuera de esa regla para que las notificaciones legítimas puedan reintentarse.
+- Las órdenes contienen datos necesarios para entregar la compra. Limitá el acceso al proyecto Supabase y definí un plazo de retención/borrado para los pedidos que ya no necesites.
+
 La API de opiniones sigue en `api/reviews.js` y usa la tabla `reviews`; ejecutá `supabase/reviews.sql` una vez en el SQL Editor de Supabase. También acepta `SUPABASE_REVIEWS_URL` si necesitás una URL separada.
 
 ## Estructura
