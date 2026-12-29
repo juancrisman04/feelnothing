@@ -29,15 +29,8 @@ const loadEnv = () => {
 loadEnv();
 
 const PORT = Number(process.env.PORT || 3000);
-const OWNER_EMAIL = process.env.OWNER_EMAIL || 'juancrisman04@gmail.com';
-const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
-const FROM_EMAIL = process.env.FROM_EMAIL || 'Feel Nothing <onboarding@resend.dev>';
-const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
-const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-const SUPABASE_ORDERS_TABLE = process.env.SUPABASE_ORDERS_TABLE || 'orders';
 const PUBLIC_DIR = __dirname;
 const DATA_DIR = path.join(__dirname, 'data');
-const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 const REVIEWS_FILE = path.join(DATA_DIR, 'reviews.json');
 const gzip = promisify(zlib.gzip);
 const compressedAssets = new Map();
@@ -65,15 +58,6 @@ const mimeTypes = {
   '.mp4': 'video/mp4'
 };
 
-const currencyFormatter = new Intl.NumberFormat('es-AR', {
-  style: 'currency',
-  currency: 'ARS',
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 0
-});
-
-const formatPrice = (value) => currencyFormatter.format(value || 0);
-
 const readBody = (req) =>
   new Promise((resolve, reject) => {
     let body = '';
@@ -94,23 +78,6 @@ const sendJson = (res, status, data) => {
     'Cache-Control': 'no-store'
   });
   res.end(JSON.stringify(data));
-};
-
-const escapeHtml = (value) =>
-  String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-
-const ensureDatabase = async () => {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  try {
-    await fs.access(ORDERS_FILE);
-  } catch (error) {
-    await fs.writeFile(ORDERS_FILE, '[]\n', 'utf8');
-  }
 };
 
 const ensureReviewsDatabase = async () => {
@@ -184,226 +151,6 @@ const handleReviews = async (req, res) => {
     sendJson(res, 201, { ok: true, review });
   } catch (error) {
     sendJson(res, 500, { ok: false, error: 'No se pudo guardar la opinión.' });
-  }
-};
-
-const readOrders = async () => {
-  await ensureDatabase();
-  try {
-    const raw = await fs.readFile(ORDERS_FILE, 'utf8');
-    const parsed = JSON.parse(raw || '[]');
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (error) {
-    return [];
-  }
-};
-
-const writeOrder = async (order) => {
-  const orders = await readOrders();
-  orders.unshift(order);
-  await fs.writeFile(ORDERS_FILE, `${JSON.stringify(orders, null, 2)}\n`, 'utf8');
-};
-
-const insertOrderInSupabase = async (order) => {
-  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-    return { skipped: true, reason: 'Missing Supabase credentials' };
-  }
-
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_ORDERS_TABLE}`, {
-    method: 'POST',
-    headers: {
-      apikey: SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-      'Content-Type': 'application/json',
-      Prefer: 'return=representation'
-    },
-    body: JSON.stringify({
-      order_id: order.id,
-      created_at: order.createdAt,
-      customer: order.customer,
-      items: order.items,
-      shipping: order.shipping,
-      total: order.total,
-      source: order.source
-    })
-  });
-
-  if (!response.ok) {
-    const text = await response.text();
-    throw new Error(`Supabase failed: ${response.status} ${text}`);
-  }
-
-  return response.json();
-};
-
-const getOrderLines = (order) =>
-  order.items.map((item) => `${item.quantity} x ${item.title} | Talle ${item.size} | ${formatPrice(item.price * item.quantity)}`);
-
-const orderEmailHtml = (order) => `
-  <div style="font-family:Arial,sans-serif;color:#111;line-height:1.45">
-    <h2>Nueva compra Feel Nothing</h2>
-    <p><strong>Pedido:</strong> ${escapeHtml(order.id)}</p>
-    <p><strong>Total:</strong> ${formatPrice(order.total)} | <strong>Envio:</strong> ${formatPrice(order.shipping)}</p>
-    <h3>Cliente</h3>
-    <p>
-      ${escapeHtml(order.customer.firstName)} ${escapeHtml(order.customer.lastName)}<br>
-      ${escapeHtml(order.customer.email)}<br>
-      ${escapeHtml(order.customer.phone)}<br>
-      DNI/Pasaporte: ${escapeHtml(order.customer.document)}
-    </p>
-    <h3>Direccion</h3>
-    <p>
-      ${escapeHtml(order.customer.address)}${order.customer.apartment ? `, ${escapeHtml(order.customer.apartment)}` : ''}<br>
-      ${escapeHtml(order.customer.postalCode)} ${escapeHtml(order.customer.city)}, ${escapeHtml(order.customer.province)}, ${escapeHtml(order.customer.country)}
-    </p>
-    <h3>Productos</h3>
-    <ul>
-      ${order.items
-        .map((item) => `<li>${escapeHtml(item.quantity)} x ${escapeHtml(item.title)} - Talle ${escapeHtml(item.size)} - ${formatPrice(item.price * item.quantity)}</li>`)
-        .join('')}
-    </ul>
-  </div>
-`;
-
-const customerEmailHtml = (order) => `
-  <div style="font-family:Arial,sans-serif;color:#111;line-height:1.45">
-    <h2>Gracias por tu compra en Feel Nothing</h2>
-    <p>Hola ${escapeHtml(order.customer.firstName)}, recibimos tu pedido y ya quedo listo para coordinar por WhatsApp.</p>
-    <p><strong>Pedido:</strong> ${escapeHtml(order.id)}</p>
-    <p><strong>Total:</strong> ${formatPrice(order.total)}</p>
-    <p>Gracias por confiar en nosotros.</p>
-  </div>
-`;
-
-const sendEmail = async ({ to, subject, html }) => {
-  if (!RESEND_API_KEY) {
-    return { skipped: true, reason: 'Missing RESEND_API_KEY' };
-  }
-
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${RESEND_API_KEY}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      from: FROM_EMAIL,
-      to,
-      subject,
-      html
-    })
-  });
-
-  if (!response.ok) {
-    const text = await response.text();
-    throw new Error(`Resend failed: ${response.status} ${text}`);
-  }
-
-  return response.json();
-};
-
-const validateOrder = (order) => {
-  if (!order || typeof order !== 'object') {
-    return 'Pedido invalido.';
-  }
-
-  const customer = order.customer || {};
-  const requiredCustomerFields = ['email', 'firstName', 'lastName', 'document', 'address', 'postalCode', 'city', 'phone'];
-  const hasMissingCustomerField = requiredCustomerFields.some((field) => !String(customer[field] || '').trim());
-
-  if (hasMissingCustomerField) {
-    return 'Faltan datos obligatorios del cliente.';
-  }
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) {
-    return 'El correo del cliente no es valido.';
-  }
-
-  if (!/^[A-Za-zÀ-ÿÑñ\s']{2,}$/.test(customer.firstName) || !/^[A-Za-zÀ-ÿÑñ\s']{2,}$/.test(customer.lastName)) {
-    return 'Nombre y apellido solo pueden contener letras.';
-  }
-
-  if (!/^\d{7,8}$/.test(String(customer.document))) {
-    return 'El DNI debe tener 7 u 8 numeros.';
-  }
-
-  if (!/^\d{4,8}$/.test(String(customer.postalCode))) {
-    return 'El codigo postal no es valido.';
-  }
-
-  if (!/^[A-Za-zÀ-ÿÑñ\s']{2,}$/.test(customer.city)) {
-    return 'La ciudad solo puede contener letras.';
-  }
-
-  if (!/^\d{10}$/.test(String(customer.phone))) {
-    return 'El telefono debe tener 10 numeros.';
-  }
-
-  if (!Array.isArray(order.items) || order.items.length === 0) {
-    return 'El pedido no tiene productos.';
-  }
-
-  const hasInvalidItems = order.items.some((item) => {
-    const price = Number(item.price);
-    const quantity = Number(item.quantity);
-    return !item.title || !item.size || !Number.isFinite(price) || price <= 0 || !Number.isInteger(quantity) || quantity <= 0;
-  });
-
-  if (hasInvalidItems) {
-    return 'Hay productos invalidos en el pedido.';
-  }
-
-  return '';
-};
-
-const handleOrder = async (req, res) => {
-  try {
-    const body = await readBody(req);
-    const incomingOrder = JSON.parse(body || '{}');
-    const validationError = validateOrder(incomingOrder);
-
-    if (validationError) {
-      sendJson(res, 400, { ok: false, error: validationError });
-      return;
-    }
-
-    const order = {
-      ...incomingOrder,
-      id: incomingOrder.id || `FN-${Date.now()}`,
-      createdAt: incomingOrder.createdAt || new Date().toISOString(),
-      source: 'web-checkout'
-    };
-
-    await writeOrder(order);
-
-    const supabaseResult = await Promise.allSettled([insertOrderInSupabase(order)]);
-    const emailResults = await Promise.allSettled([
-      sendEmail({
-        to: OWNER_EMAIL,
-        subject: `Nueva compra Feel Nothing - ${order.id}`,
-        html: orderEmailHtml(order)
-      }),
-      sendEmail({
-        to: order.customer.email,
-        subject: `Gracias por tu compra - ${order.id}`,
-        html: customerEmailHtml(order)
-      })
-    ]);
-
-    sendJson(res, 201, {
-      ok: true,
-      orderId: order.id,
-      supabase: {
-        ok: supabaseResult[0].status === 'fulfilled',
-        detail: supabaseResult[0].status === 'fulfilled' ? supabaseResult[0].value : supabaseResult[0].reason.message
-      },
-      emails: emailResults.map((result) => ({
-        ok: result.status === 'fulfilled',
-        detail: result.status === 'fulfilled' ? result.value : result.reason.message
-      }))
-    });
-  } catch (error) {
-    sendJson(res, 500, { ok: false, error: error.message || 'No se pudo guardar el pedido.' });
   }
 };
 
@@ -523,13 +270,41 @@ const serveStatic = async (req, res) => {
   }
 };
 
+const invokeApiRoute = async (handler, req, res) => {
+  const apiResponse = {
+    setHeader(name, value) {
+      res.setHeader(name, value);
+      return this;
+    },
+    status(code) {
+      res.statusCode = code;
+      return this;
+    },
+    json(payload) {
+      if (!res.headersSent && !res.getHeader('Content-Type')) {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      }
+      res.end(JSON.stringify(payload));
+      return res;
+    }
+  };
+  await handler(req, apiResponse);
+};
+
 const server = http.createServer(async (req, res) => {
-  if (req.method === 'POST' && req.url === '/api/orders') {
-    await handleOrder(req, res);
+  const pathname = new URL(req.url, 'http://localhost').pathname;
+
+  if (pathname === '/api/orders') {
+    await invokeApiRoute(require('./api/orders'), req, res);
     return;
   }
 
-  if ((req.method === 'GET' || req.method === 'POST') && req.url.split('?')[0] === '/api/reviews') {
+  if (pathname === '/api/mercadopago/webhook') {
+    await invokeApiRoute(require('./api/mercadopago/webhook'), req, res);
+    return;
+  }
+
+  if ((req.method === 'GET' || req.method === 'POST') && pathname === '/api/reviews') {
     await handleReviews(req, res);
     return;
   }

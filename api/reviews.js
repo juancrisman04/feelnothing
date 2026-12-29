@@ -1,4 +1,4 @@
-const SUPABASE_URL = (process.env.SUPABASE_REVIEWS_URL || process.env.SUPABASE_URL || '').replace(/\/$/, '');
+const SUPABASE_URL = (process.env.SUPABASE_REVIEWS_URL || process.env.SUPABASE_URL || '').replace(/\/rest\/v1\/?$/i, '').replace(/\/$/, '');
 const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const SUPABASE_REVIEWS_TABLE = process.env.SUPABASE_REVIEWS_TABLE || 'reviews';
 

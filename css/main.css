@@ -4044,6 +4044,21 @@ body.menu-open {
   line-height: 1.4;
 }
 
+.checkout-payment-status {
+  margin-top: 0.75rem;
+  color: #707070;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.checkout-payment-status[data-state="success"] {
+  color: #246b3c;
+}
+
+.checkout-payment-status[data-state="error"] {
+  color: #a22d2d;
+}
+
 .checkout-full__footer {
   display: grid;
   gap: 0.75rem;
