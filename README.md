@@ -37,9 +37,11 @@ En Mercado Pago, configurá un Webhook para el evento **Order** con la URL públ
 - Los archivos `.env` y `.env.*` se excluyen de Git y Vercel; solo `.env.example` se versiona. Nunca pegues claves privadas en el código ni en el chat.
 - `SUPABASE_SECRET_KEY`, `MP_ACCESS_TOKEN` y `MP_WEBHOOK_SECRET` se usan únicamente en funciones de servidor. Las tablas `orders` y `reviews` tienen RLS y no otorgan acceso a `anon` ni `authenticated`.
 - El formulario de compra guarda los datos del cliente en `sessionStorage` para borrarlos al cerrar la pestaña; no los conserva en el almacenamiento permanente del navegador.
-- Las APIs aceptan JSON acotado, validan el origen para operaciones del navegador y aplican límites por dirección IP por instancia. Mercado Pago verifica la firma del webhook antes de consultar o actualizar una orden.
-- Vercel aplica cabeceras contra MIME sniffing, iframes, envío de referrer y permisos de dispositivos. El límite en memoria es una defensa adicional por instancia; para un límite compartido entre regiones, configurá una regla de Rate Limit en Vercel Firewall para `/api/orders` y `/api/reviews`. Dejá `/api/mercadopago/webhook` fuera de esa regla para que las notificaciones legítimas puedan reintentarse.
+- Las APIs aceptan JSON acotado, validan el origen para operaciones del navegador y aplican límites por dirección IP. Las reviews también usan un límite compartido en Supabase, con huellas HMAC de IP en lugar de guardar direcciones IP. Mercado Pago verifica la firma del webhook antes de consultar o actualizar una orden.
+- Vercel aplica cabeceras contra MIME sniffing, iframes, envío de referrer y permisos de dispositivos. Vercel Firewall limita `POST /api/orders`; las notificaciones de `/api/mercadopago/webhook` no deben entrar en esa regla para permitir sus reintentos.
 - Las órdenes contienen datos necesarios para entregar la compra. Limitá el acceso al proyecto Supabase y definí un plazo de retención/borrado para los pedidos que ya no necesites.
+
+Para habilitar el límite compartido de reviews, ejecutá `supabase/secure-api-rate-limits.sql` en el SQL Editor de Supabase antes de desplegar la versión que lo usa. La tabla solo admite acceso desde el rol `service_role`; la función permite hasta 5 envíos por hora por IP.
 
 La API de opiniones sigue en `api/reviews.js` y usa la tabla `reviews`; ejecutá `supabase/reviews.sql` una vez en el SQL Editor de Supabase. También acepta `SUPABASE_REVIEWS_URL` si necesitás una URL separada.
 

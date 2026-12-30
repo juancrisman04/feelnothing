@@ -1,7 +1,7 @@
 const SUPABASE_URL = (process.env.SUPABASE_REVIEWS_URL || process.env.SUPABASE_URL || '').replace(/\/rest\/v1\/?$/i, '').replace(/\/$/, '');
 const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 const SUPABASE_REVIEWS_TABLE = process.env.SUPABASE_REVIEWS_TABLE || 'reviews';
-const { checkRateLimit, isSameOriginRequest, rateLimitResponse, validateJsonRequest } = require('../lib/request-security');
+const { checkRateLimit, createRateLimitKey, isSameOriginRequest, rateLimitResponse, validateJsonRequest } = require('../lib/request-security');
 
 const sendJson = (res, status, payload) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -48,6 +48,33 @@ const toPublicReview = (row) => ({
   isDemo: false
 });
 
+const consumeSharedReviewLimit = async (req) => {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/consume_api_rate_limit`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_SECRET_KEY,
+      ...(SUPABASE_SECRET_KEY.startsWith('eyJ') ? { Authorization: `Bearer ${SUPABASE_SECRET_KEY}` } : {}),
+      'Content-Type': 'application/json',
+      Accept: 'application/json'
+    },
+    body: JSON.stringify({
+      p_bucket: createRateLimitKey(req, 'review-create', SUPABASE_SECRET_KEY),
+      p_limit: 5,
+      p_window_seconds: 3600
+    })
+  });
+
+  if (!response.ok) {
+    console.error('Supabase shared review limit failed:', response.status);
+    return { ok: false };
+  }
+
+  const result = await response.json();
+  const entry = Array.isArray(result) ? result[0] : result;
+  if (typeof entry?.allowed !== 'boolean') return { ok: false };
+  return { ok: true, allowed: entry.allowed, retryAfter: Math.max(1, Number(entry.retry_after) || 3600) };
+};
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
 
@@ -92,6 +119,15 @@ module.exports = async (req, res) => {
       }
       const rows = await response.json();
       return sendJson(res, 200, { ok: true, reviews: rows.map(toPublicReview) });
+    }
+
+    const sharedLimit = await consumeSharedReviewLimit(req);
+    if (!sharedLimit.ok) {
+      return sendJson(res, 503, { ok: false, error: 'El servicio de opiniones no está disponible ahora. Intentá más tarde.' });
+    }
+    if (!sharedLimit.allowed) {
+      res.setHeader('Retry-After', String(sharedLimit.retryAfter));
+      return sendJson(res, 429, { ok: false, error: 'Ya enviaste varias opiniones. Esperá un rato antes de volver a intentarlo.' });
     }
 
     const incomingReview = await parseBody(req);
