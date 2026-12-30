@@ -43,6 +43,8 @@ En Mercado Pago, configurá un Webhook para el evento **Order** con la URL públ
 
 Para habilitar el límite compartido de reviews, ejecutá `supabase/secure-api-rate-limits.sql` en el SQL Editor de Supabase antes de desplegar la versión que lo usa. La tabla solo admite acceso desde el rol `service_role`; la función permite hasta 5 envíos por hora por IP.
 
+Para validar Checkout Pro sin pagos reales, usá una deployment Preview con el Access Token de prueba de Mercado Pago y las variables de Supabase limitadas a Preview. El retorno de pago usa la URL propia de esa deployment; no configures `PUBLIC_SITE_URL` para Preview.
+
 La API de opiniones sigue en `api/reviews.js` y usa la tabla `reviews`; ejecutá `supabase/reviews.sql` una vez en el SQL Editor de Supabase. También acepta `SUPABASE_REVIEWS_URL` si necesitás una URL separada.
 
 ## Estructura
